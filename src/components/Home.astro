@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Shot from './Shot.astro';
 import Gallery from "./Gallery.astro";
 import Intro from "./Intro.astro";
 import Tags from "./Tags.astro";
@@ -34,7 +33,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
 
   <h2>{ui.product[lang]}</h2>
   <article class="card feature">
-    <Shot id={kubetower.id} alt={alt(kubetower.name)} eager />
+    <Gallery id={kubetower.id} alt={alt(kubetower.name)} kind="wide" eager />
     <div class="body">
       <h3>{kubetower.name}</h3>
       <div class="meta">{kubetower.meta[lang]}</div>
@@ -70,7 +69,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
   <div class="grid two">
     {tools.map((t) => (
       <article class="card">
-        <Shot id={t.id} alt={alt(t.name)} />
+        <Gallery id={t.id} alt={alt(t.name)} kind="wide" />
         <div class="body">
           <h3>{t.name}</h3>
           <div class="meta">{t.meta[lang]}</div>
