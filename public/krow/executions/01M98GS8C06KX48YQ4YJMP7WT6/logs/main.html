@@ -1,0 +1,27 @@
+
+PLAY [Converge edge fleet] ****************************************
+
+TASK [Gathering Facts] ********************************************
+ok: [edge-01.fleet.internal]
+ok: [edge-02.fleet.internal]
+ok: [edge-03.fleet.internal]
+
+TASK [common : install base packages] *****************************
+changed: [edge-01.fleet.internal]
+ok: [edge-02.fleet.internal]
+ok: [edge-03.fleet.internal]
+
+TASK [common : enable unattended upgrades] ************************
+skipping: [edge-01.fleet.internal]
+skipping: [edge-02.fleet.internal]
+skipping: [edge-03.fleet.internal]
+
+TASK [telemetry : template agent config] **************************
+ok: [edge-01.fleet.internal]
+fatal: [edge-03.fleet.internal]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: Connection timed out"}
+fatal: [edge-07.fleet.internal]: FAILED! => {"changed": false, "msg": "Destination directory /etc/telemetry does not exist"}
+
+PLAY RECAP ********************************************************
+edge-03.fleet.internal      : ok=2    changed=0    unreachable=1    failed=0
+edge-07.fleet.internal      : ok=2    changed=1    unreachable=0    failed=1
+localhost                   : ok=13    changed=3    unreachable=0    failed=0
