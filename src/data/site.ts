@@ -61,8 +61,8 @@ export const android: Project[] = [
     desc: { fr: 'Votre stack DevOps d’un coup d’œil : Argo CD, Grafana, Vault, Proxmox, Kubernetes et une dizaine d’autres outils, avec les alertes et le fil d’activité.', en: 'Your DevOps stack at a glance: Argo CD, Grafana, Vault, Proxmox, Kubernetes and a dozen more tools, with alerts and an activity feed.' },
     tags: { fr: ['supervision', 'alertes', 'auto-hébergé'], en: ['monitoring', 'alerts', 'self-hosted'] } },
   { id: 'budget', name: 'Budget', pkg: 'fr.schmitech.budget', meta: { fr: 'Flutter · alpha', en: 'Flutter · alpha' },
-    desc: { fr: 'Votre budget par enveloppes : dépenses, opérations programmées, reste à vivre et solde projeté en fin de mois.', en: 'Envelope budgeting: spending, scheduled payments, what’s left to live on and the projected end-of-month balance.' },
-    tags: { fr: ['enveloppes', 'prévisions', 'récurrences'], en: ['envelopes', 'forecasts', 'recurring'] } },
+    desc: { fr: 'Votre budget par enveloppes : dépenses, opérations programmées et reste à vivre, des réserves pour chaque projet, des objectifs d’épargne et le bilan de l’année. Sans compte et sans Internet.', en: 'Envelope budgeting: spending, scheduled payments and what’s left to live on, reserves for each plan, savings goals and the year in review. No account, no Internet.' },
+    tags: { fr: ['enveloppes', 'réserves', 'récurrences'], en: ['envelopes', 'reserves', 'recurring'] } },
 ];
 
 export const tools: Project[] = [
