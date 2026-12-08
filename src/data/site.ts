@@ -20,7 +20,10 @@ export const ui = {
 } satisfies Record<string, T>;
 
 export interface Link { label: T | string; href: string; title?: T }
-export interface Project { id: string; name: string; meta: T; desc: T; links?: Link[]; pkg?: string }
+// repo: only for a PUBLIC repository (owner/name). It renders the GitHub link;
+// CI (scripts/check-public-repos.mjs) fails if it is not public.
+export interface Project { id: string; name: string; meta: T; desc: T; links?: Link[]; pkg?: string; repo?: string }
+export const githubLink = (p: Project): Link[] => (p.repo ? [{ label: 'GitHub', href: `https://github.com/${p.repo}` }] : []);
 
 export const kubetower: Project = {
   id: 'kubetower',
@@ -32,8 +35,8 @@ export const kubetower: Project = {
   },
   links: [
     { label: { fr: 'Site', en: 'Website' }, href: 'https://thonicdev.github.io/kubetower-site/' },
-    { label: 'GitHub', href: 'https://github.com/thonicdev/kubetower' },
   ],
+  repo: 'thonicdev/kubetower',
 };
 
 export const android: Project[] = [

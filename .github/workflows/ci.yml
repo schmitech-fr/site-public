@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - run: npx astro check
       - run: npm run build
+      - name: GitHub links only to public repositories
+        run: node scripts/check-public-repos.mjs
       - name: Links
         uses: lycheeverse/lychee-action@v2
         with:
