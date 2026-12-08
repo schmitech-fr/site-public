@@ -6,62 +6,73 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (l: Link['label']) => (typeof l === 'string' ? l : l[lang]);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const other = lang === 'fr' ? { href: `${base}/en/`, label: 'English', code: 'en' } : { href: `${base}/`, label: 'Français', code: 'fr' };
+const alt = (n: string) => `${n}, ${ui.shot[lang].toLowerCase()}`;
 const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et outils. Développement et infrastructure.' : 'Schmitech: KubeTower, Android apps and tools. Software and infrastructure.';
 ---
 <Base lang={lang} title="Schmitech" description={description}>
   <header class="top">
-    <h1>Schmitech</h1>
-    <p class="role">{ui.role[lang]}</p>
-    <nav class="links">
+    <div class="brand">
+      <img src={`${base}/logo.png`} alt="" width="54" height="54" />
+      <div>
+        <h1>Schmitech</h1>
+        <p class="tagline">{ui.role[lang]}</p>
+      </div>
+    </div>
+    <div class="top-r">
       <a href={GITHUB}>GitHub</a>
-      <a href={other.href} hreflang={other.code} lang={other.code}>{other.label}</a>
-    </nav>
+      <nav class="lang">
+        <a href={`${base}/`} class:list={{ on: lang === 'fr' }} hreflang="fr" lang="fr">Français</a>
+        <a href={`${base}/en/`} class:list={{ on: lang === 'en' }} hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
   </header>
 
-  <section>
-    <h2>{ui.product[lang]}</h2>
-    <article class="item">
-      <div class="head"><h3>{kubetower.name}</h3><span class="meta">{kubetower.meta[lang]}</span></div>
+  <h2>{ui.product[lang]}</h2>
+  <article class="card feature">
+    <Shot id={kubetower.id} alt={alt(kubetower.name)} eager />
+    <div class="body">
+      <h3>{kubetower.name}</h3>
+      <div class="meta">{kubetower.meta[lang]}</div>
       <p>{kubetower.desc[lang]}</p>
-      <div class="links">{kubetower.links!.map((l) => <a href={l.href}>{L(l.label)}</a>)}</div>
-      <Shot id={kubetower.id} alt={`${kubetower.name}, ${ui.shot[lang].toLowerCase()}`} />
-    </article>
-  </section>
+      <div class="links">{kubetower.links!.map((l) => <a href={l.href}>{L(l.label)} →</a>)}</div>
+    </div>
+  </article>
 
-  <section>
-    <h2>{ui.android[lang]}</h2>
+  <h2>{ui.android[lang]}</h2>
+  <div class="grid">
     {android.map((a) => (
-      <article class="item row">
-        <Shot id={a.id} kind="phone" alt={`${a.name}, ${ui.shot[lang].toLowerCase()}`} />
-        <div>
-          <div class="head"><h3>{a.name}</h3><span class="meta">{a.meta[lang]}</span></div>
+      <article class="card">
+        <Shot id={a.id} kind="phone" alt={alt(a.name)} />
+        <div class="body">
+          <h3>{a.name}</h3>
+          <div class="meta">{a.meta[lang]}</div>
           <p>{a.desc[lang]}</p>
           <div class="links">
-            <a href={ALPHA_GROUP} title={ui.alphaTitle[lang]}>{ui.alpha[lang]}</a>
-            <a href={playTesting(a.pkg!)} title={ui.playTitle[lang]}>{ui.play[lang]}</a>
+            <a href={ALPHA_GROUP} title={ui.alphaTitle[lang]}>{ui.alpha[lang]} →</a>
+            <a href={playTesting(a.pkg!)} title={ui.playTitle[lang]}>{ui.play[lang]} →</a>
           </div>
         </div>
       </article>
     ))}
-  </section>
+  </div>
 
-  <section>
-    <h2>{ui.tools[lang]}</h2>
+  <h2>{ui.tools[lang]}</h2>
+  <div class="grid two">
     {tools.map((t) => (
-      <article class="item">
-        <div class="head"><h3>{t.name}</h3><span class="meta">{t.meta[lang]}</span></div>
-        <p>{t.desc[lang]}</p>
-        {t.links && <div class="links">{t.links.map((l) => <a href={l.href}>{L(l.label)}</a>)}</div>}
-        <Shot id={t.id} alt={`${t.name}, ${ui.shot[lang].toLowerCase()}`} />
+      <article class="card">
+        <Shot id={t.id} alt={alt(t.name)} />
+        <div class="body">
+          <h3>{t.name}</h3>
+          <div class="meta">{t.meta[lang]}</div>
+          <p>{t.desc[lang]}</p>
+          {t.links && <div class="links">{t.links.map((l) => <a href={l.href}>{L(l.label)} →</a>)}</div>}
+        </div>
       </article>
     ))}
-  </section>
+  </div>
 
-  <section>
-    <h2>{ui.stack[lang]}</h2>
-    <p class="stack">{stack.join(' · ')}</p>
-  </section>
+  <h2>{ui.stack[lang]}</h2>
+  <p class="stack">{stack.map((s) => <span>{s}</span>)}</p>
 
   <footer>
     <span>© {new Date().getFullYear()} Schmitech</span>
