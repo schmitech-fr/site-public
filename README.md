@@ -25,3 +25,12 @@ Build Flutter web du mode démo (copie jetable du dépôt, démo activée d'offi
 scripts/my-devops-demo/build.sh <dépôt-my-devops> <flutter> /tmp/md-static
 rm -rf public/my-devops && cp -r /tmp/md-static public/my-devops
 ```
+
+## Démo KubeTower (`public/kubetower/`)
+
+Console réelle (tag de release), réponses d'API figées et inventées (fixtures `web/measure/` du dépôt + `scripts/kubetower-demo/data.ts`), écritures, sockets, flux et secrets refusés. AGPL-3.0 : `LICENSE.txt` publié, le badge renvoie à la source du tag.
+
+```sh
+scripts/kubetower-demo/build.sh <clone-kubetower> 0.6.1 /tmp/kt-static
+rm -rf public/kubetower && cp -r /tmp/kt-static public/kubetower
+```

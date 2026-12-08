@@ -11,8 +11,8 @@ import os, re, sys
 
 PRIVATE_IP = re.compile(r'\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b')
 # `homelab` alone is a UI word in My-DevOps; a host or domain built on it is not.
-INTERNAL = re.compile(r'schmitech\.int|homelab[-.]\w|\w[-.]homelab|thomeli|/home/(?!web_user\b)', re.I)
-TEXT = ('.html', '.js', '.json', '.css', '.svg', '.txt', '.xml', '.mjs')
+INTERNAL = re.compile(r'kube(?:worker|master)\d|schmitech\.int|homelab[-.]\w|\w[-.]homelab|thomeli|/home/(?!web_user\b)', re.I)
+TEXT = ('.html', '.js', '.json', '.css', '.svg', '.txt', '.xml', '.mjs', '.ts', '.tsx')
 
 
 def files(root):
