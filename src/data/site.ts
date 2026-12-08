@@ -12,7 +12,6 @@ export const ui = {
   product: { fr: 'Produit', en: 'Product' },
   android: { fr: 'Android', en: 'Android' },
   tools: { fr: 'Outils', en: 'Tools' },
-  stack: { fr: 'Stack', en: 'Stack' },
   alpha: { fr: 'Accès alpha', en: 'Alpha access' },
   alphaTitle: { fr: "Demander l'accès à l'alpha", en: 'Request alpha access' },
   play: { fr: 'Google Play', en: 'Google Play' },
@@ -78,7 +77,6 @@ export const tools: Project[] = [
     tags: { fr: ['hors ligne', 'temps réel', 'chiffré', 'auto-hébergé'], en: ['offline', 'real-time', 'encrypted', 'self-hosted'] } },
 ];
 
-export const stack: string[] = ['Kubernetes', 'Helm', 'Argo CD', 'Proxmox', 'Terraform', 'Keycloak', 'PostgreSQL', 'Prometheus', 'Go', 'Flutter', 'TypeScript'];
 
 // V0: hidden. Text badges only (no Linux Foundation logos).
 export const certs: string[] = [];
