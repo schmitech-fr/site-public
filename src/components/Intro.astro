@@ -1,0 +1,11 @@
+---
+// Short self-presentation above the projects (asked for by Thomas, the one exception to "no explanatory text").
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const TEXT: Record<Lang, string> = {
+  fr: 'Schmitech, c’est moi : ingénieur, entre développement et infrastructure. Je construis les outils dont j’ai besoin au quotidien, de Kubernetes aux applis mobiles, et je les ouvre en open source quand c’est possible.',
+  en: 'Schmitech is me: an engineer working across software and infrastructure. I build the tools I need day to day, from Kubernetes to mobile apps, and open-source them whenever I can.',
+};
+---
+<p class="intro">{TEXT[lang]}</p>

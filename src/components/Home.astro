@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
 import Gallery from "./Gallery.astro";
-import { ui, kubetower, android, tools, stack, ALPHA_GROUP, playTesting, GITHUB, githubLink, type Lang, type Link } from '../data/site';
+import Intro from "./Intro.astro";
+import Tags from "./Tags.astro";
+import { ui, kubetower, android, tools, stack, ALPHA_GROUP, playTesting, GITHUB, SUPPORT_URL, githubLink, type Lang, type Link } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (l: Link['label']) => (typeof l === 'string' ? l : l[lang]);
@@ -28,6 +30,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
       </nav>
     </div>
   </header>
+  <Intro lang={lang} />
 
   <h2>{ui.product[lang]}</h2>
   <article class="card feature">
@@ -36,6 +39,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
       <h3>{kubetower.name}</h3>
       <div class="meta">{kubetower.meta[lang]}</div>
       <p>{kubetower.desc[lang]}</p>
+          <Tags p={kubetower} lang={lang} />
       <div class="links">{[...(kubetower.links ?? []), ...githubLink(kubetower)].map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}</div>
     </div>
   </article>
@@ -48,7 +52,9 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
         <div class="body">
           <h3>{a.name}</h3>
           <div class="meta">{a.meta[lang]}</div>
+          <div class="badges"><span class="badge">Android</span><span class="badge soon" title={ui.soonTitle[lang]}>{ui.apple[lang]}</span></div>
           <p>{a.desc[lang]}</p>
+          <Tags p={a} lang={lang} />
           <div class="links">
             {(a.links ?? []).map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}
             <a href={ALPHA_GROUP} title={ui.alphaTitle[lang]}>{ui.alpha[lang]} →</a>
@@ -69,6 +75,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
           <h3>{t.name}</h3>
           <div class="meta">{t.meta[lang]}</div>
           <p>{t.desc[lang]}</p>
+          <Tags p={t} lang={lang} />
           {[...(t.links ?? []), ...githubLink(t)].length > 0 && <div class="links">{[...(t.links ?? []), ...githubLink(t)].map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}</div>}
         </div>
       </article>
@@ -80,6 +87,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
 
   <footer>
     <span>© {new Date().getFullYear()} Schmitech</span>
+    {SUPPORT_URL && <a href={SUPPORT_URL} title={ui.supportWhy[lang]}>{ui.support[lang]}</a>}
     <a href="https://schmitech-fr.github.io/">{ui.privacy[lang]}</a>
   </footer>
 </Base>

@@ -1,0 +1,8 @@
+---
+// Keyword pills under a project's description.
+import type { Lang, Project } from '../data/site';
+interface Props { p: Project; lang: Lang }
+const { p, lang } = Astro.props;
+const words = p.tags?.[lang] ?? [];
+---
+{words.length > 0 && <ul class="tags">{words.map((w) => <li>{w}</li>)}</ul>}

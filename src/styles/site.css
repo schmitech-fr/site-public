@@ -59,3 +59,13 @@ footer{color:var(--muted);font-size:.9rem;margin-top:4rem;border-top:1px solid v
 .media.phone.strip a{flex:0 0 200px;scroll-snap-align:center;line-height:0}
 .media.phone.strip img{width:100%}
 .media.phone.strip:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.intro{margin:2.25rem 0 0;max-width:46rem;font-size:1.12rem;line-height:1.7;color:var(--ink)}
+.intro-2{max-width:none;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:1.25rem 1.5rem;font-size:1.05rem}
+.intro-3{margin:.35rem 0 0;font-size:.98rem;line-height:1.5;color:var(--muted);max-width:38rem}
+.brand:has(.intro-3){align-items:flex-start}
+.badges{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 0}
+.badge{font-size:.75rem;line-height:1;padding:.3rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.badge.soon{color:var(--muted);border-style:dashed}
+@media (min-width:1000px){.grid.two{grid-template-columns:repeat(3,1fr)}}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:.1rem 0 .2rem;padding:0}
+.tags li{font-size:.78rem;line-height:1;padding:.32rem .65rem;border-radius:999px;background:color-mix(in srgb,var(--blue) 10%,transparent);color:var(--blue)}
