@@ -16,8 +16,8 @@ const site = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefin
 {site && <link rel="canonical" href={site} />}
 <link rel="alternate" hreflang="fr" href={`${base}/`} />
 <link rel="alternate" hreflang="en" href={`${base}/en/`} />
-<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+<link rel="icon" href={`${base}/logo.png`} type="image/png" />
 <meta name="color-scheme" content="light dark" />
 </head>
-<body><main><slot /></main></body>
+<body><main class="page"><slot /></main></body>
 </html>
