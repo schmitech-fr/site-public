@@ -1,0 +1,39 @@
+{
+ "status": "success",
+ "data": {
+  "resultType": "streams",
+  "result": [
+   {
+    "stream": {
+     "namespace": "shop",
+     "pod": "checkout-api-7d9f5c6b8-x2kqp",
+     "container": "api",
+     "app": "checkout-api"
+    },
+    "values": [
+     [
+      "1794885570000000000",
+      "panic: runtime error: invalid memory address or nil pointer dereference"
+     ],
+     [
+      "1794885569000000000",
+      "error: payment provider client: config \"PSP_TIMEOUT\" missing"
+     ],
+     [
+      "1794885505000000000",
+      "panic: runtime error: invalid memory address or nil pointer dereference"
+     ],
+     [
+      "1794885504000000000",
+      "error: payment provider client: config \"PSP_TIMEOUT\" missing"
+     ],
+     [
+      "1794885390000000000",
+      "level=error msg=\"readiness probe failed\" err=\"dial tcp 127.0.0.1:8080: connect: connection refused\""
+     ]
+    ]
+   }
+  ],
+  "stats": {}
+ }
+}

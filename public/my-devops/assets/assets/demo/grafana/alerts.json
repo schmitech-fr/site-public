@@ -1,0 +1,49 @@
+{
+  "status": "success",
+  "data": {
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "Checkout error rate",
+          "grafana_folder": "Shop",
+          "severity": "critical",
+          "__alert_rule_uid__": "checkout-error-rate"
+        },
+        "annotations": {
+          "summary": "5xx rate 12 % on checkout-api"
+        },
+        "state": "Alerting",
+        "activeAt": "2026-11-17T03:04:00Z",
+        "value": "1.2e-01"
+      },
+      {
+        "labels": {
+          "alertname": "API p95 latency",
+          "grafana_folder": "Shop",
+          "severity": "warning",
+          "__alert_rule_uid__": "api-p95-latency"
+        },
+        "annotations": {
+          "summary": "p95 above 800 ms"
+        },
+        "state": "Pending",
+        "activeAt": "2026-11-17T03:16:00Z",
+        "value": "8.4e+02"
+      },
+      {
+        "labels": {
+          "alertname": "Payments success rate",
+          "grafana_folder": "Shop",
+          "severity": "critical",
+          "__alert_rule_uid__": "payments-success-rate"
+        },
+        "annotations": {
+          "summary": "Payment success below 98 %"
+        },
+        "state": "Normal",
+        "activeAt": "0001-01-01T00:00:00Z",
+        "value": "9.97e-01"
+      }
+    ]
+  }
+}

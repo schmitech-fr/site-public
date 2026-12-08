@@ -1,0 +1,35 @@
+{
+ "data": {
+  "cpuinfo": {
+   "model": "AMD Ryzen 7 5800X 8-Core Processor",
+   "cpus": 16,
+   "sockets": 1,
+   "cores": 8
+  },
+  "pveversion": "pve-manager/9.1.2/9b8a7c6d",
+  "current-kernel": {
+   "release": "6.14.11-4-pve"
+  },
+  "memory": {
+   "used": 54975581388,
+   "total": 68719476736
+  },
+  "swap": {
+   "used": 0,
+   "total": 8589934592
+  },
+  "rootfs": {
+   "used": 21474836480,
+   "total": 107374182400
+  },
+  "uptime": 1987200,
+  "loadavg": [
+   "2.41",
+   "2.10",
+   "1.97"
+  ],
+  "boot-info": {
+   "mode": "efi"
+  }
+ }
+}

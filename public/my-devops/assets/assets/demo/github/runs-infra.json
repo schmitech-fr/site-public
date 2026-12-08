@@ -1,0 +1,41 @@
+{
+ "total_count": 2,
+ "workflow_runs": [
+  {
+   "id": 1077,
+   "name": "terraform plan",
+   "path": ".github/workflows/plan.yml",
+   "display_title": "nightly plan",
+   "run_number": 77,
+   "event": "schedule",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "main",
+   "head_sha": "d1d1d1d1d1",
+   "run_started_at": "2026-11-16T23:57:00Z",
+   "updated_at": "2026-11-17T00:00:00Z",
+   "html_url": "https://github.com/demo-org/infra/actions/runs/1077",
+   "actor": {
+    "login": "github-actions"
+   }
+  },
+  {
+   "id": 1076,
+   "name": "terraform plan",
+   "path": ".github/workflows/plan.yml",
+   "display_title": "nightly plan",
+   "run_number": 76,
+   "event": "schedule",
+   "status": "completed",
+   "conclusion": "skipped",
+   "head_branch": "main",
+   "head_sha": "d1d1d1d1d1",
+   "run_started_at": "2026-11-15T23:57:00Z",
+   "updated_at": "2026-11-16T00:00:00Z",
+   "html_url": "https://github.com/demo-org/infra/actions/runs/1076",
+   "actor": {
+    "login": "github-actions"
+   }
+  }
+ ]
+}

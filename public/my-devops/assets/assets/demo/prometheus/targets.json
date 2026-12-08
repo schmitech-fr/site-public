@@ -1,0 +1,123 @@
+{
+ "status": "success",
+ "data": {
+  "activeTargets": [
+   {
+    "discoveredLabels": {},
+    "labels": {
+     "instance": "203.0.113.1:8080",
+     "job": "checkout-api",
+     "namespace": "shop"
+    },
+    "scrapePool": "checkout-api",
+    "scrapeUrl": "http://203.0.113.1:8080/metrics",
+    "globalUrl": "http://203.0.113.1:8080/metrics",
+    "lastError": "Get \"http://203.0.113.1:8080/metrics\": dial tcp 203.0.113.1:8080: connect: connection refused",
+    "lastScrape": "2026-11-17T03:19:48.000Z",
+    "lastScrapeDuration": 0.012,
+    "health": "down",
+    "scrapeInterval": "30s",
+    "scrapeTimeout": "10s"
+   },
+   {
+    "discoveredLabels": {},
+    "labels": {
+     "instance": "node-1:9100",
+     "job": "node-exporter"
+    },
+    "scrapePool": "node-exporter",
+    "scrapeUrl": "http://node-1:9100/metrics",
+    "globalUrl": "http://node-1:9100/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-17T03:19:53.000Z",
+    "lastScrapeDuration": 0.012,
+    "health": "up",
+    "scrapeInterval": "30s",
+    "scrapeTimeout": "10s"
+   },
+   {
+    "discoveredLabels": {},
+    "labels": {
+     "instance": "node-2:9100",
+     "job": "node-exporter"
+    },
+    "scrapePool": "node-exporter",
+    "scrapeUrl": "http://node-2:9100/metrics",
+    "globalUrl": "http://node-2:9100/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-17T03:19:53.000Z",
+    "lastScrapeDuration": 0.012,
+    "health": "up",
+    "scrapeInterval": "30s",
+    "scrapeTimeout": "10s"
+   },
+   {
+    "discoveredLabels": {},
+    "labels": {
+     "instance": "node-3:9100",
+     "job": "node-exporter"
+    },
+    "scrapePool": "node-exporter",
+    "scrapeUrl": "http://node-3:9100/metrics",
+    "globalUrl": "http://node-3:9100/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-17T03:19:53.000Z",
+    "lastScrapeDuration": 0.012,
+    "health": "up",
+    "scrapeInterval": "30s",
+    "scrapeTimeout": "10s"
+   },
+   {
+    "discoveredLabels": {},
+    "labels": {
+     "instance": "203.0.113.2:8080",
+     "job": "kube-state-metrics",
+     "namespace": "monitoring"
+    },
+    "scrapePool": "kube-state-metrics",
+    "scrapeUrl": "http://203.0.113.2:8080/metrics",
+    "globalUrl": "http://203.0.113.2:8080/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-17T03:19:53.000Z",
+    "lastScrapeDuration": 0.012,
+    "health": "up",
+    "scrapeInterval": "30s",
+    "scrapeTimeout": "10s"
+   },
+   {
+    "discoveredLabels": {},
+    "labels": {
+     "instance": "203.0.113.3:8080",
+     "job": "frontend",
+     "namespace": "shop"
+    },
+    "scrapePool": "frontend",
+    "scrapeUrl": "http://203.0.113.3:8080/metrics",
+    "globalUrl": "http://203.0.113.3:8080/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-17T03:19:53.000Z",
+    "lastScrapeDuration": 0.012,
+    "health": "up",
+    "scrapeInterval": "30s",
+    "scrapeTimeout": "10s"
+   },
+   {
+    "discoveredLabels": {},
+    "labels": {
+     "instance": "api.demo.invalid",
+     "job": "blackbox"
+    },
+    "scrapePool": "blackbox",
+    "scrapeUrl": "http://api.demo.invalid/metrics",
+    "globalUrl": "http://api.demo.invalid/metrics",
+    "lastError": "",
+    "lastScrape": "2026-11-17T03:19:40.000Z",
+    "lastScrapeDuration": 0.012,
+    "health": "up",
+    "scrapeInterval": "30s",
+    "scrapeTimeout": "10s"
+   }
+  ],
+  "droppedTargets": []
+ }
+}

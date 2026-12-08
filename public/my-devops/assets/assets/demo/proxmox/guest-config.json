@@ -1,0 +1,19 @@
+{
+ "data": {
+  "name": "k3s-worker-1",
+  "ostype": "l26",
+  "cores": 4,
+  "sockets": 1,
+  "cpu": "host",
+  "memory": "16384",
+  "balloon": "0",
+  "onboot": 1,
+  "agent": "1",
+  "scsi0": "local-zfs:vm-101-disk-0,iothread=1,size=120G",
+  "efidisk0": "local-zfs:vm-101-disk-1,size=1M",
+  "net0": "virtio=BC:24:11:2A:3B:4C,bridge=vmbr0,firewall=1",
+  "boot": "order=scsi0",
+  "digest": "abc",
+  "unused0": "local-zfs:vm-101-disk-9"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "data": [
+  {
+   "storage": "nas-backup",
+   "type": "pbs",
+   "active": 1,
+   "content": "backup"
+  }
+ ]
+}

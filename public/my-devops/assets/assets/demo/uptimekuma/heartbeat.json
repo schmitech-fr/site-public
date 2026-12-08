@@ -1,0 +1,453 @@
+{
+ "heartbeatList": {
+  "1": [
+   {
+    "status": 1,
+    "time": "2026-11-17 02:20:00.000",
+    "msg": "200 - OK",
+    "ping": 140,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:26:00.000",
+    "msg": "200 - OK",
+    "ping": 140,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:32:00.000",
+    "msg": "200 - OK",
+    "ping": 140,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:38:00.000",
+    "msg": "200 - OK",
+    "ping": 140,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:44:00.000",
+    "msg": "200 - OK",
+    "ping": 140,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:50:00.000",
+    "msg": "200 - OK",
+    "ping": 140,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:56:00.000",
+    "msg": "200 - OK",
+    "ping": 140,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 0,
+    "time": "2026-11-17 03:03:00.000",
+    "msg": "connect ECONNREFUSED 203.0.113.1:443",
+    "ping": null,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 0,
+    "time": "2026-11-17 03:06:00.000",
+    "msg": "connect ECONNREFUSED 203.0.113.1:443",
+    "ping": null,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 0,
+    "time": "2026-11-17 03:09:00.000",
+    "msg": "connect ECONNREFUSED 203.0.113.1:443",
+    "ping": null,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 0,
+    "time": "2026-11-17 03:12:00.000",
+    "msg": "connect ECONNREFUSED 203.0.113.1:443",
+    "ping": null,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 0,
+    "time": "2026-11-17 03:15:00.000",
+    "msg": "connect ECONNREFUSED 203.0.113.1:443",
+    "ping": null,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 0,
+    "time": "2026-11-17 03:18:00.000",
+    "msg": "connect ECONNREFUSED 203.0.113.1:443",
+    "ping": null,
+    "important": false,
+    "duration": 60
+   }
+  ],
+  "2": [
+   {
+    "status": 1,
+    "time": "2026-11-17 02:20:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:26:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:32:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:38:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:44:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:50:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:56:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:02:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:08:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:14:00.000",
+    "msg": "200 - OK",
+    "ping": 312,
+    "important": false,
+    "duration": 60
+   }
+  ],
+  "3": [
+   {
+    "status": 1,
+    "time": "2026-11-17 02:20:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:26:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:32:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:38:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:44:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:50:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:56:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:02:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:08:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:14:00.000",
+    "msg": "200 - OK",
+    "ping": 88,
+    "important": false,
+    "duration": 60
+   }
+  ],
+  "4": [
+   {
+    "status": 1,
+    "time": "2026-11-17 02:20:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:26:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:32:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:38:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:44:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:50:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:56:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:02:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:08:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:14:00.000",
+    "msg": "200 - OK",
+    "ping": 64,
+    "important": false,
+    "duration": 60
+   }
+  ],
+  "5": [
+   {
+    "status": 1,
+    "time": "2026-11-17 02:20:00.000",
+    "msg": "",
+    "ping": 3,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:26:00.000",
+    "msg": "",
+    "ping": 3,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:32:00.000",
+    "msg": "",
+    "ping": 3,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:38:00.000",
+    "msg": "",
+    "ping": 3,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 02:44:00.000",
+    "msg": "",
+    "ping": 3,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 2,
+    "time": "2026-11-17 02:50:00.000",
+    "msg": "timeout",
+    "ping": null,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 2,
+    "time": "2026-11-17 02:55:00.000",
+    "msg": "timeout",
+    "ping": null,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:00:00.000",
+    "msg": "",
+    "ping": 4,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:05:00.000",
+    "msg": "",
+    "ping": 4,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:10:00.000",
+    "msg": "",
+    "ping": 4,
+    "important": false,
+    "duration": 60
+   },
+   {
+    "status": 1,
+    "time": "2026-11-17 03:15:00.000",
+    "msg": "",
+    "ping": 4,
+    "important": false,
+    "duration": 60
+   }
+  ]
+ },
+ "uptimeList": {
+  "1_24": 0.9921,
+  "2_24": 1,
+  "3_24": 0.9998,
+  "4_24": 1,
+  "5_24": 0.9965
+ }
+}

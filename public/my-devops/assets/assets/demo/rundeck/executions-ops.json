@@ -1,0 +1,94 @@
+{
+ "paging": {
+  "count": 4,
+  "total": 4,
+  "offset": 0,
+  "max": 30
+ },
+ "executions": [
+  {
+   "id": 9120,
+   "status": "succeeded",
+   "project": "ops",
+   "user": "thomas",
+   "executionType": "scheduled",
+   "permalink": "https://rundeck.demo.my-devops.invalid/project/ops/execution/show/9120",
+   "date-started": {
+    "date": "2026-11-17T02:18:00Z"
+   },
+   "date-ended": {
+    "date": "2026-11-17T02:20:00Z"
+   },
+   "job": {
+    "id": "a1b2-purge",
+    "name": "purge-logs",
+    "group": "ops",
+    "project": "ops",
+    "description": ""
+   }
+  },
+  {
+   "id": 9118,
+   "status": "succeeded",
+   "project": "ops",
+   "user": "thomas",
+   "executionType": "scheduled",
+   "permalink": "https://rundeck.demo.my-devops.invalid/project/ops/execution/show/9118",
+   "date-started": {
+    "date": "2026-11-16T23:18:00Z"
+   },
+   "date-ended": {
+    "date": "2026-11-16T23:20:00Z"
+   },
+   "job": {
+    "id": "c3d4-cache",
+    "name": "restart-cache",
+    "group": "ops",
+    "project": "ops",
+    "description": ""
+   }
+  },
+  {
+   "id": 9100,
+   "status": "aborted",
+   "project": "ops",
+   "user": "thomas",
+   "executionType": "scheduled",
+   "permalink": "https://rundeck.demo.my-devops.invalid/project/ops/execution/show/9100",
+   "date-started": {
+    "date": "2026-11-16T02:18:00Z"
+   },
+   "date-ended": {
+    "date": "2026-11-16T02:20:00Z"
+   },
+   "job": {
+    "id": "a1b2-purge",
+    "name": "purge-logs",
+    "group": "ops",
+    "project": "ops",
+    "description": ""
+   }
+  },
+  {
+   "id": 9080,
+   "status": "succeeded",
+   "project": "ops",
+   "user": "thomas",
+   "executionType": "scheduled",
+   "permalink": "https://rundeck.demo.my-devops.invalid/project/ops/execution/show/9080",
+   "date-started": {
+    "date": "2026-11-15T23:18:00Z"
+   },
+   "date-ended": {
+    "date": "2026-11-15T23:20:00Z"
+   },
+   "job": {
+    "id": "c3d4-cache",
+    "name": "restart-cache",
+    "group": "ops",
+    "project": "ops",
+    "description": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"result": {"content": "2026-11-17T03:18:31Z INFO starting checkout-api 1.8.2", "timeStamp": "2026-11-17T03:18:31Z", "podName": "checkout-api-7d9f8c6b5-x2k4p"}}
+{"result": {"content": "2026-11-17T03:18:32Z INFO connecting to postgres shop-db:5432", "timeStamp": "2026-11-17T03:18:32Z", "podName": "checkout-api-7d9f8c6b5-x2k4p"}}
+{"result": {"content": "2026-11-17T03:18:37Z ERROR dial tcp 203.0.113.6:5432: connect: connection refused", "timeStamp": "2026-11-17T03:18:37Z", "podName": "checkout-api-7d9f8c6b5-x2k4p"}}
+{"result": {"content": "2026-11-17T03:18:37Z FATAL database unreachable, exiting", "timeStamp": "2026-11-17T03:18:37Z", "podName": "checkout-api-7d9f8c6b5-x2k4p"}}
+{"result": {"content": "", "last": true}}

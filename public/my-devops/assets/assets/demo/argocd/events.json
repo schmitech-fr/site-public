@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "type": "Warning",
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container api in pod checkout-api-7d9f8c6b5-x2k4p",
+   "involvedObject": {
+    "kind": "Pod",
+    "name": "checkout-api-7d9f8c6b5-x2k4p"
+   },
+   "lastTimestamp": "2026-11-17T03:18:40Z"
+  },
+  {
+   "type": "Normal",
+   "reason": "ResourceUpdated",
+   "message": "Updated sync status: OutOfSync -> Synced",
+   "involvedObject": {
+    "kind": "Application",
+    "name": "checkout-api"
+   },
+   "lastTimestamp": "2026-11-17T02:58:12Z"
+  },
+  {
+   "type": "Warning",
+   "reason": "ProgressDeadlineExceeded",
+   "message": "Deployment checkout-api exceeded its progress deadline",
+   "involvedObject": {
+    "kind": "Deployment",
+    "name": "checkout-api"
+   },
+   "lastTimestamp": "2026-11-17T03:08:12Z"
+  }
+ ]
+}

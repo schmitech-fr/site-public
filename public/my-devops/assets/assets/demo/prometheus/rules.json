@@ -1,0 +1,102 @@
+{
+ "status": "success",
+ "data": {
+  "groups": [
+   {
+    "name": "kubernetes-apps",
+    "file": "/etc/prometheus/rules/k8s.yaml",
+    "interval": 30,
+    "rules": [
+     {
+      "name": "KubePodCrashLooping",
+      "query": "increase(kube_pod_container_status_restarts_total[10m]) > 3",
+      "health": "ok",
+      "lastError": "",
+      "type": "alerting",
+      "lastEvaluation": "2026-11-17T03:19:45.000Z",
+      "evaluationTime": 0.002,
+      "state": "firing",
+      "duration": 300,
+      "labels": {},
+      "annotations": {},
+      "alerts": []
+     },
+     {
+      "name": "KubePodNotReady",
+      "query": "kube_pod_status_ready{condition=\"false\"} == 1",
+      "health": "ok",
+      "lastError": "",
+      "type": "alerting",
+      "lastEvaluation": "2026-11-17T03:19:45.000Z",
+      "evaluationTime": 0.002,
+      "state": "inactive",
+      "duration": 300,
+      "labels": {},
+      "annotations": {},
+      "alerts": []
+     }
+    ]
+   },
+   {
+    "name": "shop.rules",
+    "file": "/etc/prometheus/rules/shop.yaml",
+    "interval": 30,
+    "rules": [
+     {
+      "name": "HighRequestLatency",
+      "query": "histogram_quantile(0.95, ...) > 0.8",
+      "health": "ok",
+      "lastError": "",
+      "type": "alerting",
+      "lastEvaluation": "2026-11-17T03:19:45.000Z",
+      "evaluationTime": 0.002,
+      "state": "firing",
+      "duration": 300,
+      "labels": {},
+      "annotations": {},
+      "alerts": []
+     },
+     {
+      "name": "shop:request_errors:rate5m",
+      "query": "sum by (service) (rate(http_errors_total[5m])) / on(service) group_left rate(http_requests_total[5m])",
+      "health": "err",
+      "lastError": "many-to-many matching not allowed: matching labels must be unique on one side",
+      "type": "recording",
+      "lastEvaluation": "2026-11-17T03:19:45.000Z",
+      "evaluationTime": 0.002
+     }
+    ]
+   },
+   {
+    "name": "node.rules",
+    "file": "/etc/prometheus/rules/node.yaml",
+    "interval": 60,
+    "rules": [
+     {
+      "name": "NodeDiskPressure",
+      "query": "node_filesystem_avail_bytes / node_filesystem_size_bytes < 0.1",
+      "health": "ok",
+      "lastError": "",
+      "type": "alerting",
+      "lastEvaluation": "2026-11-17T03:19:45.000Z",
+      "evaluationTime": 0.002,
+      "state": "firing",
+      "duration": 300,
+      "labels": {},
+      "annotations": {},
+      "alerts": []
+     },
+     {
+      "name": "instance:node_cpu:rate5m",
+      "query": "rate(node_cpu_seconds_total[5m])",
+      "health": "ok",
+      "lastError": "",
+      "type": "recording",
+      "lastEvaluation": "2026-11-17T03:19:45.000Z",
+      "evaluationTime": 0.002
+     }
+    ]
+   }
+  ]
+ }
+}

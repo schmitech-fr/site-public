@@ -1,0 +1,11 @@
+{
+ "data": {
+  "status": "running",
+  "qmpstatus": "running",
+  "ha": {
+   "managed": 1,
+   "state": "started"
+  },
+  "uptime": 1209600
+ }
+}

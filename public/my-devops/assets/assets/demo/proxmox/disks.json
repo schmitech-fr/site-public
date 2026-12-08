@@ -1,0 +1,26 @@
+{
+ "data": [
+  {
+   "devpath": "/dev/nvme0n1",
+   "model": "Samsung SSD 980 PRO 1TB",
+   "size": 1000204886016,
+   "type": "nvme",
+   "health": "PASSED",
+   "wearout": 91
+  },
+  {
+   "devpath": "/dev/sda",
+   "model": "WDC WD40EFRX-68N32N0",
+   "size": 4000787030016,
+   "type": "hdd",
+   "health": "PASSED"
+  },
+  {
+   "devpath": "/dev/sdb",
+   "model": "ST4000VN008-2DR166",
+   "size": 4000787030016,
+   "type": "hdd",
+   "health": "FAILED"
+  }
+ ]
+}

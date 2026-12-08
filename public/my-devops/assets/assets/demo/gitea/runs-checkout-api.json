@@ -1,0 +1,41 @@
+{
+ "workflow_runs": [
+  {
+   "id": 1231,
+   "name": "build",
+   "path": ".gitea/workflows/build.yml@refs/heads/main",
+   "display_title": "Retry payment provider calls",
+   "run_number": 231,
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "main",
+   "head_sha": "9f3c2a1e4b",
+   "run_started_at": "2026-11-17T02:46:00Z",
+   "updated_at": "2026-11-17T02:49:00Z",
+   "html_url": "https://gitea.demo.my-devops.invalid/shop/checkout-api/actions/runs/231",
+   "actor": {
+    "login": "thomas"
+   }
+  },
+  {
+   "id": 1230,
+   "name": "build",
+   "path": ".gitea/workflows/build.yml@refs/heads/main",
+   "display_title": "Retry payment provider calls",
+   "run_number": 230,
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "main",
+   "head_sha": "8a1b2c3d4e",
+   "run_started_at": "2026-11-16T12:17:00Z",
+   "updated_at": "2026-11-16T12:20:00Z",
+   "html_url": "https://gitea.demo.my-devops.invalid/shop/checkout-api/actions/runs/230",
+   "actor": {
+    "login": "thomas"
+   }
+  }
+ ],
+ "total_count": 2
+}

@@ -1,0 +1,31 @@
+{
+ "data": {
+  "result": [
+   {
+    "name": "lo",
+    "ip-addresses": [
+     {
+      "ip-address": "127.0.0.1",
+      "prefix": 8
+     }
+    ]
+   },
+   {
+    "name": "eth0",
+    "hardware-address": "bc:24:11:2a:3b:4c",
+    "ip-addresses": [
+     {
+      "ip-address": "203.0.113.4",
+      "prefix": 24,
+      "ip-address-type": "ipv4"
+     },
+     {
+      "ip-address": "fe80::be24:11ff:fe2a:3b4c",
+      "prefix": 64,
+      "ip-address-type": "ipv6"
+     }
+    ]
+   }
+  ]
+ }
+}

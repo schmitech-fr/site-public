@@ -1,0 +1,62 @@
+{
+ "config": {
+  "slug": "prod",
+  "title": "Prod EU",
+  "description": null,
+  "icon": "/icon.svg",
+  "theme": "auto",
+  "published": true,
+  "showTags": false,
+  "showPoweredBy": true
+ },
+ "incident": null,
+ "publicGroupList": [
+  {
+   "id": 1,
+   "name": "Shop",
+   "weight": 1,
+   "monitorList": [
+    {
+     "id": 1,
+     "name": "api.demo.invalid",
+     "sendUrl": 0,
+     "type": "http",
+     "url": "https://api.demo.invalid/healthz"
+    },
+    {
+     "id": 2,
+     "name": "shop.demo.invalid",
+     "sendUrl": 0,
+     "type": "http",
+     "url": "https://shop.demo.invalid"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Platform",
+   "weight": 2,
+   "monitorList": [
+    {
+     "id": 3,
+     "name": "grafana.demo.invalid",
+     "sendUrl": 0,
+     "type": "http"
+    },
+    {
+     "id": 4,
+     "name": "git.demo.invalid",
+     "sendUrl": 0,
+     "type": "http"
+    },
+    {
+     "id": 5,
+     "name": "backup-nas",
+     "sendUrl": 0,
+     "type": "ping"
+    }
+   ]
+  }
+ ],
+ "maintenanceList": []
+}

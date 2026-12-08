@@ -1,0 +1,20 @@
+Started by timer
+Running as SYSTEM
+Building on agent-2 in workspace /var/lib/jenkins/workspace/infra/nightly-backup
+[nightly-backup] $ /bin/bash -e /tmp/jenkins8123.sh
++ restic -r s3:https://s3.demo.invalid/backups snapshots --latest 1
+repository 4f1c2a opened (version 2, compression level auto)
+ID        Time                 Host        Tags
+--------------------------------------------------------
+a91f03c2  2026-11-16 02:00:41  pg-main     nightly
+--------------------------------------------------------
+1 snapshots
++ pg_dump --format=custom --file=/backup/shop.dump shop
++ restic -r s3:https://s3.demo.invalid/backups backup /backup --tag nightly
+repository 4f1c2a opened (version 2, compression level auto)
+using parent snapshot a91f03c2
+scan finished in 0.412s: 3 files, 18.204 GiB
+Fatal: unable to save snapshot: client.PutObject: Access Denied
+Build step 'Execute shell' marked build as failure
+Sending e-mails to: ops@demo.invalid
+Finished: FAILURE

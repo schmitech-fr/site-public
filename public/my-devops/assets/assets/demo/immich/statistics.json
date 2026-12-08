@@ -1,0 +1,19 @@
+{
+ "photos": 48211,
+ "videos": 1932,
+ "usage": 612032135168,
+ "usageByUser": [
+  {
+   "userName": "Thomas",
+   "photos": 40102,
+   "videos": 1622,
+   "usage": 520193041408
+  },
+  {
+   "userName": "Camille",
+   "photos": 8109,
+   "videos": 310,
+   "usage": 91839093760
+  }
+ ]
+}

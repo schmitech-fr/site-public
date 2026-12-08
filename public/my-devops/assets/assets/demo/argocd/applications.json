@@ -1,0 +1,316 @@
+{
+  "metadata": {
+    "resourceVersion": "918273"
+  },
+  "items": [
+    {
+      "metadata": {
+        "name": "checkout-api",
+        "namespace": "argocd",
+        "uid": "checkout-api-uid"
+      },
+      "spec": {
+        "project": "shop",
+        "destination": {
+          "server": "https://kubernetes.default.svc",
+          "namespace": "shop"
+        },
+        "source": {
+          "repoURL": "https://git.demo.invalid/platform/gitops.git",
+          "path": "apps/checkout-api",
+          "targetRevision": "main"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Degraded"
+        },
+        "sync": {
+          "status": "Synced",
+          "revision": "9f3c2a1e7b5d4c3a2b1f0e9d8c7b6a5f4e3d2c1b"
+        },
+        "history": [
+          {
+            "id": 1,
+            "revision": "3b2a1908f7e6d5c4b3a29180f7e6d5c4b3a29180",
+            "deployedAt": "2026-11-14T10:00:00Z",
+            "deployStartedAt": "2026-11-14T10:00:00Z",
+            "source": {
+              "repoURL": "https://git.demo.invalid/platform/gitops.git",
+              "path": "apps/checkout-api",
+              "targetRevision": "main"
+            }
+          },
+          {
+            "id": 2,
+            "revision": "e4d5c6b7a8f9e0d1c2b3a4f5e6d7c8b9a0f1e2d3",
+            "deployedAt": "2026-11-16T15:10:00Z",
+            "deployStartedAt": "2026-11-16T15:10:00Z",
+            "source": {
+              "repoURL": "https://git.demo.invalid/platform/gitops.git",
+              "path": "apps/checkout-api",
+              "targetRevision": "main"
+            }
+          },
+          {
+            "id": 3,
+            "revision": "9f3c2a1e7b5d4c3a2b1f0e9d8c7b6a5f4e3d2c1b",
+            "deployedAt": "2026-11-17T02:58:12Z",
+            "deployStartedAt": "2026-11-17T02:58:12Z",
+            "source": {
+              "repoURL": "https://git.demo.invalid/platform/gitops.git",
+              "path": "apps/checkout-api",
+              "targetRevision": "main"
+            }
+          }
+        ],
+        "operationState": {
+          "phase": "Succeeded",
+          "startedAt": "2026-11-17T02:58:12Z",
+          "finishedAt": "2026-11-17T02:58:12Z",
+          "message": "successfully synced (all tasks run)"
+        },
+        "reconciledAt": "2026-11-17T03:19:00Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "payments",
+        "namespace": "argocd",
+        "uid": "payments-uid"
+      },
+      "spec": {
+        "project": "shop",
+        "destination": {
+          "server": "https://kubernetes.default.svc",
+          "namespace": "shop"
+        },
+        "source": {
+          "repoURL": "https://git.demo.invalid/platform/gitops.git",
+          "path": "apps/payments",
+          "targetRevision": "main"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Healthy"
+        },
+        "sync": {
+          "status": "Synced",
+          "revision": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        },
+        "history": [
+          {
+            "id": 1,
+            "revision": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+            "deployedAt": "2026-11-16T16:20:00Z",
+            "deployStartedAt": "2026-11-16T16:20:00Z",
+            "source": {
+              "repoURL": "https://git.demo.invalid/platform/gitops.git",
+              "path": "apps/payments",
+              "targetRevision": "main"
+            }
+          }
+        ],
+        "operationState": {
+          "phase": "Succeeded",
+          "startedAt": "2026-11-16T16:20:00Z",
+          "finishedAt": "2026-11-16T16:20:00Z",
+          "message": "successfully synced (all tasks run)"
+        },
+        "reconciledAt": "2026-11-17T03:19:00Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "catalog",
+        "namespace": "argocd",
+        "uid": "catalog-uid"
+      },
+      "spec": {
+        "project": "shop",
+        "destination": {
+          "server": "https://kubernetes.default.svc",
+          "namespace": "shop"
+        },
+        "source": {
+          "repoURL": "https://git.demo.invalid/platform/gitops.git",
+          "path": "apps/catalog",
+          "targetRevision": "main"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Healthy"
+        },
+        "sync": {
+          "status": "OutOfSync",
+          "revision": "77ab12cd34ef56ab78cd90ef12ab34cd56ef78ab"
+        },
+        "history": [
+          {
+            "id": 1,
+            "revision": "77ab12cd34ef56ab78cd90ef12ab34cd56ef78ab",
+            "deployedAt": "2026-11-15T11:03:00Z",
+            "deployStartedAt": "2026-11-15T11:03:00Z",
+            "source": {
+              "repoURL": "https://git.demo.invalid/platform/gitops.git",
+              "path": "apps/catalog",
+              "targetRevision": "main"
+            }
+          }
+        ],
+        "operationState": {
+          "phase": "Succeeded",
+          "startedAt": "2026-11-15T11:03:00Z",
+          "finishedAt": "2026-11-15T11:03:00Z",
+          "message": "successfully synced (all tasks run)"
+        },
+        "reconciledAt": "2026-11-17T03:19:00Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "frontend",
+        "namespace": "argocd",
+        "uid": "frontend-uid"
+      },
+      "spec": {
+        "project": "shop",
+        "destination": {
+          "server": "https://kubernetes.default.svc",
+          "namespace": "shop-web"
+        },
+        "source": {
+          "repoURL": "https://git.demo.invalid/platform/gitops.git",
+          "path": "apps/frontend",
+          "targetRevision": "main"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Progressing"
+        },
+        "sync": {
+          "status": "Synced",
+          "revision": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00"
+        },
+        "history": [
+          {
+            "id": 1,
+            "revision": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+            "deployedAt": "2026-11-17T03:17:40Z",
+            "deployStartedAt": "2026-11-17T03:17:40Z",
+            "source": {
+              "repoURL": "https://git.demo.invalid/platform/gitops.git",
+              "path": "apps/frontend",
+              "targetRevision": "main"
+            }
+          }
+        ],
+        "operationState": {
+          "phase": "Running",
+          "startedAt": "2026-11-17T03:17:40Z",
+          "message": ""
+        },
+        "reconciledAt": "2026-11-17T03:19:00Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-prometheus-stack",
+        "namespace": "argocd",
+        "uid": "kube-prometheus-stack-uid"
+      },
+      "spec": {
+        "project": "platform",
+        "destination": {
+          "server": "https://kubernetes.default.svc",
+          "namespace": "monitoring"
+        },
+        "source": {
+          "repoURL": "https://git.demo.invalid/platform/gitops.git",
+          "path": "apps/kube-prometheus-stack",
+          "targetRevision": "main"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Healthy"
+        },
+        "sync": {
+          "status": "Synced",
+          "revision": "ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12"
+        },
+        "history": [
+          {
+            "id": 1,
+            "revision": "ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12",
+            "deployedAt": "2026-11-12T09:41:00Z",
+            "deployStartedAt": "2026-11-12T09:41:00Z",
+            "source": {
+              "repoURL": "https://git.demo.invalid/platform/gitops.git",
+              "path": "apps/kube-prometheus-stack",
+              "targetRevision": "main"
+            }
+          }
+        ],
+        "operationState": {
+          "phase": "Succeeded",
+          "startedAt": "2026-11-12T09:41:00Z",
+          "finishedAt": "2026-11-12T09:41:00Z",
+          "message": "successfully synced (all tasks run)"
+        },
+        "reconciledAt": "2026-11-17T03:19:00Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "ingress-nginx",
+        "namespace": "argocd",
+        "uid": "ingress-nginx-uid"
+      },
+      "spec": {
+        "project": "platform",
+        "destination": {
+          "server": "https://kubernetes.default.svc",
+          "namespace": "ingress"
+        },
+        "source": {
+          "repoURL": "https://git.demo.invalid/platform/gitops.git",
+          "path": "apps/ingress-nginx",
+          "targetRevision": "main"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Healthy"
+        },
+        "sync": {
+          "status": "Synced",
+          "revision": "de34de34de34de34de34de34de34de34de34de34"
+        },
+        "history": [
+          {
+            "id": 1,
+            "revision": "de34de34de34de34de34de34de34de34de34de34",
+            "deployedAt": "2026-11-03T14:00:00Z",
+            "deployStartedAt": "2026-11-03T14:00:00Z",
+            "source": {
+              "repoURL": "https://git.demo.invalid/platform/gitops.git",
+              "path": "apps/ingress-nginx",
+              "targetRevision": "main"
+            }
+          }
+        ],
+        "operationState": {
+          "phase": "Succeeded",
+          "startedAt": "2026-11-03T14:00:00Z",
+          "finishedAt": "2026-11-03T14:00:00Z",
+          "message": "successfully synced (all tasks run)"
+        },
+        "reconciledAt": "2026-11-17T03:19:00Z"
+      }
+    }
+  ]
+}

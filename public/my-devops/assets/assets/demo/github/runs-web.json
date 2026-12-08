@@ -1,0 +1,41 @@
+{
+ "total_count": 2,
+ "workflow_runs": [
+  {
+   "id": 1412,
+   "name": "CI",
+   "path": ".github/workflows/ci.yml",
+   "display_title": "Checkout: show retry banner",
+   "run_number": 412,
+   "event": "push",
+   "status": "in_progress",
+   "conclusion": null,
+   "head_branch": "main",
+   "head_sha": "c0ffee0123",
+   "run_started_at": "2026-11-17T03:15:00Z",
+   "updated_at": "2026-11-17T03:18:00Z",
+   "html_url": "https://github.com/demo-org/web/actions/runs/1412",
+   "actor": {
+    "login": "thomas"
+   }
+  },
+  {
+   "id": 1411,
+   "name": "CI",
+   "path": ".github/workflows/ci.yml",
+   "display_title": "Checkout: show retry banner",
+   "run_number": 411,
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "main",
+   "head_sha": "b0b0b0b0b0",
+   "run_started_at": "2026-11-17T02:15:00Z",
+   "updated_at": "2026-11-17T02:18:00Z",
+   "html_url": "https://github.com/demo-org/web/actions/runs/1411",
+   "actor": {
+    "login": "thomas"
+   }
+  }
+ ]
+}
