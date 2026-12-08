@@ -21,6 +21,8 @@ jobs:
         run: python3 scripts/demo-guard.py check public/krow public/my-devops public/kubetower
       - name: GitHub links only to public repositories
         run: node scripts/check-public-repos.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Links
         uses: lycheeverse/lychee-action@v2
         with:
