@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
-import { ui, kubetower, android, tools, stack, ALPHA_GROUP, playTesting, GITHUB, type Lang, type Link } from '../data/site';
+import { ui, kubetower, android, tools, stack, ALPHA_GROUP, playTesting, GITHUB, githubLink, type Lang, type Link } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (l: Link['label']) => (typeof l === 'string' ? l : l[lang]);
@@ -34,7 +34,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
       <h3>{kubetower.name}</h3>
       <div class="meta">{kubetower.meta[lang]}</div>
       <p>{kubetower.desc[lang]}</p>
-      <div class="links">{kubetower.links!.map((l) => <a href={l.href}>{L(l.label)} →</a>)}</div>
+      <div class="links">{[...(kubetower.links ?? []), ...githubLink(kubetower)].map((l) => <a href={l.href}>{L(l.label)} →</a>)}</div>
     </div>
   </article>
 
@@ -50,6 +50,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
           <div class="links">
             <a href={ALPHA_GROUP} title={ui.alphaTitle[lang]}>{ui.alpha[lang]} →</a>
             <a href={playTesting(a.pkg!)} title={ui.playTitle[lang]}>{ui.play[lang]} →</a>
+            {githubLink(a).map((l) => <a href={l.href}>{L(l.label)} →</a>)}
           </div>
         </div>
       </article>
@@ -65,7 +66,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
           <h3>{t.name}</h3>
           <div class="meta">{t.meta[lang]}</div>
           <p>{t.desc[lang]}</p>
-          {t.links && <div class="links">{t.links.map((l) => <a href={l.href}>{L(l.label)} →</a>)}</div>}
+          {[...(t.links ?? []), ...githubLink(t)].length > 0 && <div class="links">{[...(t.links ?? []), ...githubLink(t)].map((l) => <a href={l.href}>{L(l.label)} →</a>)}</div>}
         </div>
       </article>
     ))}
