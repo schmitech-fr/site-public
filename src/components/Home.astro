@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
+import Gallery from "./Gallery.astro";
 import { ui, kubetower, android, tools, stack, ALPHA_GROUP, playTesting, GITHUB, githubLink, type Lang, type Link } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -43,7 +44,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
   <div class="grid">
     {android.map((a) => (
       <article class="card">
-        <Shot id={a.id} kind="phone" alt={alt(a.name)} />
+        <Gallery id={a.id} alt={alt(a.name)} />
         <div class="body">
           <h3>{a.name}</h3>
           <div class="meta">{a.meta[lang]}</div>
