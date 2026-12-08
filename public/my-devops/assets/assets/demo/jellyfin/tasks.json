@@ -1,0 +1,23 @@
+[
+ {
+  "Id": "t1",
+  "Name": "Scan media library",
+  "Category": "Library",
+  "State": "Running",
+  "LastExecutionResult": {
+   "Status": "Completed",
+   "EndTimeUtc": "2026-11-17T02:00:00Z"
+  }
+ },
+ {
+  "Id": "t2",
+  "Name": "Extract chapter images",
+  "Category": "Library",
+  "State": "Idle",
+  "LastExecutionResult": {
+   "Status": "Failed",
+   "EndTimeUtc": "2026-11-17T01:00:00Z",
+   "ErrorMessage": "ffmpeg exited with code 1"
+  }
+ }
+]

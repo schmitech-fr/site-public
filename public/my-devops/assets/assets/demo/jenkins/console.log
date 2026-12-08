@@ -1,0 +1,26 @@
+Started by an SCM change
+Obtained Jenkinsfile from git https://git.demo.invalid/shop/app.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on agent-1 in /var/lib/jenkins/workspace/shop
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+ > git rev-parse --resolve-git-dir /var/lib/jenkins/workspace/shop/.git
+Checking out Revision 9f3c2a1e7b5d4c3a2b1f0e9d8c7b6a5f4e3d2c1b (refs/remotes/origin/main)
+[Pipeline] }
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
++ make test
+ok   shop/api        4.112s
+ok   shop/checkout   2.880s
+[Pipeline] }
+[Pipeline] stage
+[Pipeline] { (Image)
+[Pipeline] sh
++ docker buildx build --push -t registry.demo.invalid/shop/app:9f3c2a1 .
+#12 pushing layers 1.4s done
+[Pipeline] }
+[Pipeline] End of Pipeline
+Finished: SUCCESS

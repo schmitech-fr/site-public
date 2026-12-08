@@ -1,0 +1,1 @@
+{"ha_enabled":true,"is_self":true,"active_time":"2026-11-02T08:14:51Z","leader_address":"https://vault-0.vault-internal:8200","leader_cluster_address":"https://vault-0.vault-internal:8201","performance_standby":false,"performance_standby_last_remote_wal":0,"raft_committed_index":184211,"raft_applied_index":184211}

@@ -15,4 +15,13 @@ python3 -I scripts/krow-demo/build.py <binaire-krow> <dépôt-krow>/catalog /tmp
 rm -rf public/krow && cp -r /tmp/krow-static public/krow
 ```
 
-`build.py` refuse d'écrire un instantané contenant une IP privée ou un nom interne (les IP privées sont remplacées par `203.0.113.x`) ; la CI refait le contrôle (`scripts/krow-demo/check.py`).
+`build.py` refuse d'écrire un instantané contenant une IP privée ou un nom interne (les IP privées sont remplacées par `203.0.113.x`) ; la CI refait le contrôle (`scripts/demo-guard.py check`).
+
+## Démo My-DevOps (`public/my-devops/`)
+
+Build Flutter web du mode démo (copie jetable du dépôt, démo activée d'office par `--dart-define`), à refaire à chaque release :
+
+```sh
+scripts/my-devops-demo/build.sh <dépôt-my-devops> <flutter> /tmp/md-static
+rm -rf public/my-devops && cp -r /tmp/md-static public/my-devops
+```

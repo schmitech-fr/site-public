@@ -1,0 +1,46 @@
+[
+  {
+    "id": "6c1f0e2a-3b0b-4c55-9d2e-1f7a1b0c9e44",
+    "status": {
+      "state": "active"
+    },
+    "updatedAt": "2026-11-17T01:45:00.000Z",
+    "comment": "Disk swap on node-3",
+    "createdBy": "thomas",
+    "startsAt": "2026-11-17T01:45:00.000Z",
+    "endsAt": "2026-11-17T06:00:00.000Z",
+    "matchers": [
+      {
+        "isEqual": true,
+        "isRegex": false,
+        "name": "alertname",
+        "value": "NodeDiskPressure"
+      },
+      {
+        "isEqual": true,
+        "isRegex": false,
+        "name": "instance",
+        "value": "node-3"
+      }
+    ]
+  },
+  {
+    "id": "0a9b8c7d-0000-4000-8000-000000000001",
+    "status": {
+      "state": "expired"
+    },
+    "updatedAt": "2026-11-15T10:00:00.000Z",
+    "comment": "Old maintenance",
+    "createdBy": "alex",
+    "startsAt": "2026-11-15T08:00:00.000Z",
+    "endsAt": "2026-11-15T10:00:00.000Z",
+    "matchers": [
+      {
+        "isEqual": true,
+        "isRegex": true,
+        "name": "namespace",
+        "value": "staging-.*"
+      }
+    ]
+  }
+]

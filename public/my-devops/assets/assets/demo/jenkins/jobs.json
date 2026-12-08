@@ -1,0 +1,354 @@
+{
+  "_class": "hudson.model.Hudson",
+  "jobs": [
+    {
+      "_class": "com.cloudbees.hudson.plugins.folder.Folder",
+      "name": "shop",
+      "jobs": [
+        {
+          "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+          "name": "checkout-api",
+          "color": "blue",
+          "lastBuild": {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "number": 142,
+            "result": "SUCCESS",
+            "timestamp": 1794883860000,
+            "duration": 209498
+          },
+          "builds": [
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 142,
+              "result": "SUCCESS",
+              "timestamp": 1794883860000,
+              "duration": 209498
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 141,
+              "result": "FAILURE",
+              "timestamp": 1794865860000,
+              "duration": 201579
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 140,
+              "result": "SUCCESS",
+              "timestamp": 1794847860000,
+              "duration": 193660
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 139,
+              "result": "SUCCESS",
+              "timestamp": 1794829860000,
+              "duration": 185741
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 138,
+              "result": "SUCCESS",
+              "timestamp": 1794811860000,
+              "duration": 177822
+            }
+          ]
+        },
+        {
+          "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+          "name": "payments",
+          "color": "yellow",
+          "lastBuild": {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "number": 88,
+            "result": "UNSTABLE",
+            "timestamp": 1794844680000,
+            "duration": 261872
+          },
+          "builds": [
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 88,
+              "result": "UNSTABLE",
+              "timestamp": 1794844680000,
+              "duration": 261872
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 87,
+              "result": "SUCCESS",
+              "timestamp": 1794812280000,
+              "duration": 253953
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 86,
+              "result": "SUCCESS",
+              "timestamp": 1794779880000,
+              "duration": 246034
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 85,
+              "result": "UNSTABLE",
+              "timestamp": 1794747480000,
+              "duration": 238115
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 84,
+              "result": "SUCCESS",
+              "timestamp": 1794715080000,
+              "duration": 230196
+            }
+          ]
+        },
+        {
+          "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+          "name": "frontend",
+          "color": "blue_anime",
+          "lastBuild": {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": true,
+            "number": 311,
+            "result": null,
+            "timestamp": 1794885300000,
+            "duration": 0
+          },
+          "builds": [
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": true,
+              "number": 311,
+              "result": null,
+              "timestamp": 1794885300000,
+              "duration": 0
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 310,
+              "result": "SUCCESS",
+              "timestamp": 1794878100000,
+              "duration": 99890
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 309,
+              "result": "SUCCESS",
+              "timestamp": 1794870900000,
+              "duration": 91971
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 308,
+              "result": "FAILURE",
+              "timestamp": 1794863700000,
+              "duration": 84052
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 307,
+              "result": "SUCCESS",
+              "timestamp": 1794856500000,
+              "duration": 76133
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_class": "com.cloudbees.hudson.plugins.folder.Folder",
+      "name": "infra",
+      "jobs": [
+        {
+          "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+          "name": "terraform-plan",
+          "color": "blue",
+          "lastBuild": {
+            "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+            "building": false,
+            "number": 57,
+            "result": "SUCCESS",
+            "timestamp": 1794853800000,
+            "duration": 256383
+          },
+          "builds": [
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 57,
+              "result": "SUCCESS",
+              "timestamp": 1794853800000,
+              "duration": 256383
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 56,
+              "result": "SUCCESS",
+              "timestamp": 1794767400000,
+              "duration": 248464
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 55,
+              "result": "SUCCESS",
+              "timestamp": 1794681000000,
+              "duration": 240545
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 54,
+              "result": "SUCCESS",
+              "timestamp": 1794594600000,
+              "duration": 232626
+            },
+            {
+              "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+              "building": false,
+              "number": 53,
+              "result": "SUCCESS",
+              "timestamp": 1794508200000,
+              "duration": 224707
+            }
+          ]
+        },
+        {
+          "_class": "hudson.model.FreeStyleProject",
+          "name": "nightly-backup",
+          "color": "red",
+          "lastBuild": {
+            "_class": "hudson.model.FreeStyleBuild",
+            "building": false,
+            "number": 403,
+            "result": "FAILURE",
+            "timestamp": 1794880800000,
+            "duration": 116357
+          },
+          "builds": [
+            {
+              "_class": "hudson.model.FreeStyleBuild",
+              "building": false,
+              "number": 403,
+              "result": "FAILURE",
+              "timestamp": 1794880800000,
+              "duration": 116357
+            },
+            {
+              "_class": "hudson.model.FreeStyleBuild",
+              "building": false,
+              "number": 402,
+              "result": "SUCCESS",
+              "timestamp": 1794794400000,
+              "duration": 108438
+            },
+            {
+              "_class": "hudson.model.FreeStyleBuild",
+              "building": false,
+              "number": 401,
+              "result": "SUCCESS",
+              "timestamp": 1794708000000,
+              "duration": 100519
+            },
+            {
+              "_class": "hudson.model.FreeStyleBuild",
+              "building": false,
+              "number": 400,
+              "result": "SUCCESS",
+              "timestamp": 1794621600000,
+              "duration": 92600
+            },
+            {
+              "_class": "hudson.model.FreeStyleBuild",
+              "building": false,
+              "number": 399,
+              "result": "SUCCESS",
+              "timestamp": 1794535200000,
+              "duration": 84681
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_class": "hudson.model.FreeStyleProject",
+      "name": "docs-site",
+      "color": "notbuilt",
+      "lastBuild": null,
+      "builds": []
+    },
+    {
+      "_class": "hudson.model.FreeStyleProject",
+      "name": "legacy-sync",
+      "color": "disabled",
+      "lastBuild": {
+        "_class": "hudson.model.FreeStyleBuild",
+        "building": false,
+        "number": 19,
+        "result": "SUCCESS",
+        "timestamp": 1780394400000,
+        "duration": 195461
+      },
+      "builds": [
+        {
+          "_class": "hudson.model.FreeStyleBuild",
+          "building": false,
+          "number": 19,
+          "result": "SUCCESS",
+          "timestamp": 1780394400000,
+          "duration": 195461
+        },
+        {
+          "_class": "hudson.model.FreeStyleBuild",
+          "building": false,
+          "number": 18,
+          "result": "SUCCESS",
+          "timestamp": 1779789600000,
+          "duration": 187542
+        },
+        {
+          "_class": "hudson.model.FreeStyleBuild",
+          "building": false,
+          "number": 17,
+          "result": "SUCCESS",
+          "timestamp": 1779184800000,
+          "duration": 179623
+        },
+        {
+          "_class": "hudson.model.FreeStyleBuild",
+          "building": false,
+          "number": 16,
+          "result": "SUCCESS",
+          "timestamp": 1778580000000,
+          "duration": 171704
+        },
+        {
+          "_class": "hudson.model.FreeStyleBuild",
+          "building": false,
+          "number": 15,
+          "result": "SUCCESS",
+          "timestamp": 1777975200000,
+          "duration": 163785
+        }
+      ]
+    }
+  ]
+}

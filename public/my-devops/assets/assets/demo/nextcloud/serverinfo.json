@@ -1,0 +1,49 @@
+{
+ "ocs": {
+  "meta": {
+   "status": "ok"
+  },
+  "data": {
+   "nextcloud": {
+    "system": {
+     "version": "35.0.3.2",
+     "freespace": 412316860416,
+     "memcache.distributed": "\\OC\\Memcache\\Redis",
+     "apps": {
+      "num_installed": 64,
+      "num_updates_available": 2,
+      "app_updates": {
+       "calendar": "6.1.2",
+       "mail": "5.4.0"
+      }
+     }
+    },
+    "storage": {
+     "num_users": 6,
+     "num_files": 184213,
+     "num_storages": 9
+    },
+    "shares": {
+     "num_shares": 57,
+     "num_shares_link": 12
+    }
+   },
+   "server": {
+    "webserver": "Apache/2.4",
+    "php": {
+     "version": "8.4.14"
+    },
+    "database": {
+     "type": "pgsql",
+     "version": "17.6",
+     "size": 2147483648
+    }
+   },
+   "activeUsers": {
+    "last5minutes": 1,
+    "last1hour": 2,
+    "last24hours": 4
+   }
+  }
+ }
+}

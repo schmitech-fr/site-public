@@ -49,6 +49,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
           <div class="meta">{a.meta[lang]}</div>
           <p>{a.desc[lang]}</p>
           <div class="links">
+            {(a.links ?? []).map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}
             <a href={ALPHA_GROUP} title={ui.alphaTitle[lang]}>{ui.alpha[lang]} →</a>
             <a href={playTesting(a.pkg!)} title={ui.playTitle[lang]}>{ui.play[lang]} →</a>
             {githubLink(a).map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}

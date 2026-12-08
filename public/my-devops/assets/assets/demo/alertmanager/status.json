@@ -1,0 +1,24 @@
+{
+  "cluster": {
+    "name": "01JDEMO",
+    "peers": [
+      {
+        "address": "203.0.113.7:9094",
+        "name": "01JDEMO"
+      }
+    ],
+    "status": "ready"
+  },
+  "config": {
+    "original": "route:\n  receiver: oncall\n"
+  },
+  "uptime": "2026-11-01T09:12:44.000Z",
+  "versionInfo": {
+    "branch": "HEAD",
+    "buildDate": "20250307-15:05:18",
+    "buildUser": "root@demo",
+    "goVersion": "go1.23.7",
+    "revision": "4ce04fb0",
+    "version": "0.28.1"
+  }
+}

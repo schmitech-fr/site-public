@@ -1,0 +1,136 @@
+[
+  {
+    "annotations": {
+      "summary": "An alert that should always be firing"
+    },
+    "endsAt": "2026-11-17T03:24:00.000Z",
+    "fingerprint": "0a1b991a74344401",
+    "receivers": [
+      {
+        "name": "oncall"
+      }
+    ],
+    "startsAt": "2026-11-10T08:00:00.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-11-17T03:20:00.000Z",
+    "generatorURL": "https://prometheus.demo.invalid/graph?g0.expr=up",
+    "labels": {
+      "alertname": "Watchdog",
+      "prometheus": "monitoring/k8s",
+      "severity": "none"
+    }
+  },
+  {
+    "annotations": {
+      "summary": "Pod shop/checkout-api-7d9f5 is crash looping"
+    },
+    "endsAt": "2026-11-17T03:24:00.000Z",
+    "fingerprint": "4a2fa9e8fd5df15a",
+    "receivers": [
+      {
+        "name": "oncall"
+      }
+    ],
+    "startsAt": "2026-11-17T03:02:00.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-11-17T03:20:00.000Z",
+    "generatorURL": "https://prometheus.demo.invalid/graph?g0.expr=up",
+    "labels": {
+      "alertname": "KubePodCrashLooping",
+      "prometheus": "monitoring/k8s",
+      "severity": "critical",
+      "namespace": "shop",
+      "pod": "checkout-api-7d9f5c6b8-x2kqp",
+      "container": "api"
+    }
+  },
+  {
+    "annotations": {
+      "summary": "p95 latency above 800 ms on checkout"
+    },
+    "endsAt": "2026-11-17T03:24:00.000Z",
+    "fingerprint": "254777573d07f05a",
+    "receivers": [
+      {
+        "name": "oncall"
+      }
+    ],
+    "startsAt": "2026-11-17T03:05:30.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-11-17T03:20:00.000Z",
+    "generatorURL": "https://prometheus.demo.invalid/graph?g0.expr=up",
+    "labels": {
+      "alertname": "HighRequestLatency",
+      "prometheus": "monitoring/k8s",
+      "severity": "warning",
+      "namespace": "shop",
+      "service": "checkout-api"
+    }
+  },
+  {
+    "annotations": {
+      "summary": "node-3: disk usage at 91 %"
+    },
+    "endsAt": "2026-11-17T03:24:00.000Z",
+    "fingerprint": "5155118aea062951",
+    "receivers": [
+      {
+        "name": "oncall"
+      }
+    ],
+    "startsAt": "2026-11-17T01:40:00.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [
+        "6c1f0e2a-3b0b-4c55-9d2e-1f7a1b0c9e44"
+      ],
+      "state": "suppressed"
+    },
+    "updatedAt": "2026-11-17T03:20:00.000Z",
+    "generatorURL": "https://prometheus.demo.invalid/graph?g0.expr=up",
+    "labels": {
+      "alertname": "NodeDiskPressure",
+      "prometheus": "monitoring/k8s",
+      "severity": "warning",
+      "instance": "node-3"
+    }
+  },
+  {
+    "annotations": {
+      "summary": "grafana.demo.invalid expires in 21 days"
+    },
+    "endsAt": "2026-11-17T03:24:00.000Z",
+    "fingerprint": "31b154ac8682fb5a",
+    "receivers": [
+      {
+        "name": "oncall"
+      }
+    ],
+    "startsAt": "2026-11-16T22:00:00.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-11-17T03:20:00.000Z",
+    "generatorURL": "https://prometheus.demo.invalid/graph?g0.expr=up",
+    "labels": {
+      "alertname": "CertificateExpiringSoon",
+      "prometheus": "monitoring/k8s",
+      "severity": "info",
+      "namespace": "monitoring"
+    }
+  }
+]

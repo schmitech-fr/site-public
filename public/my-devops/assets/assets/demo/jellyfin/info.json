@@ -1,0 +1,7 @@
+{
+ "LocalAddress": "https://jellyfin.demo",
+ "ServerName": "Jellyfin",
+ "Version": "12.4.0",
+ "ProductName": "Jellyfin Server",
+ "StartupWizardCompleted": true
+}

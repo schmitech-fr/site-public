@@ -1,0 +1,59 @@
+[
+  {
+    "id": 12,
+    "uid": "shop-overview",
+    "title": "Shop — overview",
+    "uri": "db/shop-overview",
+    "url": "/d/shop-overview/shop-overview",
+    "type": "dash-db",
+    "tags": [
+      "shop",
+      "slo"
+    ],
+    "isStarred": true,
+    "folderTitle": "Shop",
+    "folderUid": "shop"
+  },
+  {
+    "id": 15,
+    "uid": "checkout-api",
+    "title": "Checkout API",
+    "uri": "db/checkout-api",
+    "url": "/d/checkout-api/checkout-api",
+    "type": "dash-db",
+    "tags": [
+      "shop"
+    ],
+    "isStarred": true,
+    "folderTitle": "Shop",
+    "folderUid": "shop"
+  },
+  {
+    "id": 3,
+    "uid": "k8s-cluster",
+    "title": "Kubernetes / Cluster",
+    "uri": "db/k8s-cluster",
+    "url": "/d/k8s-cluster/kubernetes-cluster",
+    "type": "dash-db",
+    "tags": [
+      "kubernetes"
+    ],
+    "isStarred": true,
+    "folderTitle": "Platform",
+    "folderUid": "platform"
+  },
+  {
+    "id": 4,
+    "uid": "node-exporter",
+    "title": "Node Exporter",
+    "uri": "db/node-exporter",
+    "url": "/d/node-exporter/node-exporter",
+    "type": "dash-db",
+    "tags": [
+      "linux"
+    ],
+    "isStarred": true,
+    "folderTitle": "Platform",
+    "folderUid": "platform"
+  }
+]

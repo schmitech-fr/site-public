@@ -1,0 +1,45 @@
+[
+ {
+  "entity_id": "sensor.salon_temperature",
+  "state": "20.5",
+  "attributes": {
+   "friendly_name": "Salon temp\u00e9rature",
+   "unit_of_measurement": "\u00b0C"
+  }
+ },
+ {
+  "entity_id": "light.garage",
+  "state": "unavailable",
+  "attributes": {
+   "friendly_name": "Garage lumi\u00e8re"
+  },
+  "last_changed": "2026-11-17T01:40:00Z"
+ },
+ {
+  "entity_id": "sensor.porte_battery",
+  "state": "8",
+  "attributes": {
+   "friendly_name": "Porte entr\u00e9e batterie",
+   "device_class": "battery",
+   "unit_of_measurement": "%"
+  }
+ },
+ {
+  "entity_id": "sensor.cuisine_battery",
+  "state": "76",
+  "attributes": {
+   "friendly_name": "Cuisine batterie",
+   "device_class": "battery",
+   "unit_of_measurement": "%"
+  }
+ },
+ {
+  "entity_id": "device_tracker.thomas",
+  "state": "home",
+  "attributes": {
+   "friendly_name": "Thomas",
+   "latitude": 48.5,
+   "longitude": 7.7
+  }
+ }
+]

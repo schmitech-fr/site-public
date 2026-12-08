@@ -1,0 +1,59 @@
+{
+ "workflow_runs": [
+  {
+   "id": 1088,
+   "name": "lint",
+   "path": ".gitea/workflows/lint.yml@refs/heads/main",
+   "display_title": "Bump checkout-api to 9f3c2a1",
+   "run_number": 88,
+   "event": "push",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "main",
+   "head_sha": "9f3c2a1e4b",
+   "run_started_at": "2026-11-17T02:29:00Z",
+   "updated_at": "2026-11-17T02:32:00Z",
+   "html_url": "https://gitea.demo.my-devops.invalid/platform/gitops/actions/runs/88",
+   "actor": {
+    "login": "renovate"
+   }
+  },
+  {
+   "id": 1087,
+   "name": "lint",
+   "path": ".gitea/workflows/lint.yml@refs/heads/main",
+   "display_title": "Grafana: alert on 5xx rate",
+   "run_number": 87,
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "main",
+   "head_sha": "e4d5c6b0aa",
+   "run_started_at": "2026-11-16T02:57:00Z",
+   "updated_at": "2026-11-16T03:00:00Z",
+   "html_url": "https://gitea.demo.my-devops.invalid/platform/gitops/actions/runs/87",
+   "actor": {
+    "login": "thomas"
+   }
+  },
+  {
+   "id": 1086,
+   "name": "lint",
+   "path": ".gitea/workflows/lint.yml@refs/heads/main",
+   "display_title": "Add catalog app",
+   "run_number": 86,
+   "event": "push",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "main",
+   "head_sha": "3b2a1901cc",
+   "run_started_at": "2026-11-15T02:57:00Z",
+   "updated_at": "2026-11-15T03:00:00Z",
+   "html_url": "https://gitea.demo.my-devops.invalid/platform/gitops/actions/runs/86",
+   "actor": {
+    "login": "thomas"
+   }
+  }
+ ],
+ "total_count": 3
+}

@@ -1,0 +1,29 @@
+{
+ "data": [
+  {
+   "upid": "u1",
+   "type": "vzdump",
+   "id": "104",
+   "user": "root@pam",
+   "status": "OK",
+   "starttime": 1795320000,
+   "endtime": 1795320900
+  },
+  {
+   "upid": "u2",
+   "type": "qmstart",
+   "id": "110",
+   "user": "root@pam",
+   "status": "timeout waiting on systemd",
+   "starttime": 1795316400,
+   "endtime": 1795316460
+  },
+  {
+   "upid": "u3",
+   "type": "vncproxy",
+   "id": "101",
+   "user": "thomas@pve",
+   "starttime": 1795323000
+  }
+ ]
+}

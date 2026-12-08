@@ -1,0 +1,1 @@
+{"initialized":true,"sealed":false,"standby":false,"performance_standby":false,"replication_performance_mode":"disabled","replication_dr_mode":"disabled","server_time_utc":1763349600,"version":"1.21.1","enterprise":false,"cluster_name":"vault-prod-eu","cluster_id":"5b0c2f7e-1d4a-4c3e-9a8b-2f6d7e1c0a93","echo_duration_ms":0,"clock_skew_ms":0}

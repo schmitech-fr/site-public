@@ -1,0 +1,15 @@
+{
+ "items": [
+  {
+   "kind": "ConfigMap",
+   "namespace": "shop",
+   "name": "checkout-api-config",
+   "version": "v1",
+   "group": "",
+   "liveState": "{\"apiVersion\": \"v1\", \"kind\": \"ConfigMap\", \"metadata\": {\"name\": \"checkout-api-config\", \"namespace\": \"shop\", \"labels\": {\"app.kubernetes.io/instance\": \"checkout-api\"}, \"resourceVersion\": \"88213\", \"uid\": \"c1\", \"creationTimestamp\": \"2026-11-14T10:00:00Z\", \"managedFields\": [{\"manager\": \"kubectl\"}]}, \"data\": {\"LOG_LEVEL\": \"debug\", \"DB_HOST\": \"shop-db\", \"DB_POOL\": \"10\", \"FEATURE_FLAGS\": \"new-checkout\"}}",
+   "normalizedLiveState": "{\"apiVersion\": \"v1\", \"kind\": \"ConfigMap\", \"metadata\": {\"name\": \"checkout-api-config\", \"namespace\": \"shop\", \"labels\": {\"app.kubernetes.io/instance\": \"checkout-api\"}, \"resourceVersion\": \"88213\", \"uid\": \"c1\", \"creationTimestamp\": \"2026-11-14T10:00:00Z\", \"managedFields\": [{\"manager\": \"kubectl\"}]}, \"data\": {\"LOG_LEVEL\": \"debug\", \"DB_HOST\": \"shop-db\", \"DB_POOL\": \"10\", \"FEATURE_FLAGS\": \"new-checkout\"}}",
+   "targetState": "{\"apiVersion\": \"v1\", \"kind\": \"ConfigMap\", \"metadata\": {\"name\": \"checkout-api-config\", \"namespace\": \"shop\", \"labels\": {\"app.kubernetes.io/instance\": \"checkout-api\"}}, \"data\": {\"LOG_LEVEL\": \"info\", \"DB_HOST\": \"shop-db\", \"DB_POOL\": \"20\"}}",
+   "predictedLiveState": ""
+  }
+ ]
+}

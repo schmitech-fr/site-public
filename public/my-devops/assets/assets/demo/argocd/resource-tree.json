@@ -1,0 +1,144 @@
+{
+ "nodes": [
+  {
+   "group": "apps",
+   "version": "v1",
+   "kind": "Deployment",
+   "namespace": "shop",
+   "name": "checkout-api",
+   "uid": "d1",
+   "health": {
+    "status": "Degraded",
+    "message": "Deployment \"checkout-api\" exceeded its progress deadline"
+   },
+   "info": [
+    {
+     "name": "Revision",
+     "value": "Rev:3"
+    }
+   ],
+   "createdAt": "2026-11-14T10:00:00Z"
+  },
+  {
+   "group": "apps",
+   "version": "v1",
+   "kind": "ReplicaSet",
+   "namespace": "shop",
+   "name": "checkout-api-7d9f8c6b5",
+   "uid": "rs1",
+   "parentRefs": [
+    {
+     "group": "apps",
+     "kind": "Deployment",
+     "namespace": "shop",
+     "name": "checkout-api",
+     "uid": "d1"
+    }
+   ],
+   "health": {
+    "status": "Progressing"
+   },
+   "info": [
+    {
+     "name": "Revision",
+     "value": "Rev:3"
+    }
+   ]
+  },
+  {
+   "version": "v1",
+   "kind": "Pod",
+   "namespace": "shop",
+   "name": "checkout-api-7d9f8c6b5-x2k4p",
+   "uid": "p1",
+   "parentRefs": [
+    {
+     "group": "apps",
+     "kind": "ReplicaSet",
+     "namespace": "shop",
+     "name": "checkout-api-7d9f8c6b5",
+     "uid": "rs1"
+    }
+   ],
+   "health": {
+    "status": "Degraded",
+    "message": "back-off 5m0s restarting failed container=api"
+   },
+   "info": [
+    {
+     "name": "Status Reason",
+     "value": "CrashLoopBackOff"
+    },
+    {
+     "name": "Containers",
+     "value": "0/1"
+    },
+    {
+     "name": "Restart Count",
+     "value": "14"
+    }
+   ],
+   "images": [
+    "registry.demo.invalid/shop/checkout-api:1.8.2"
+   ],
+   "createdAt": "2026-11-17T02:58:20Z"
+  },
+  {
+   "version": "v1",
+   "kind": "Pod",
+   "namespace": "shop",
+   "name": "checkout-api-7d9f8c6b5-q8m1z",
+   "uid": "p2",
+   "parentRefs": [
+    {
+     "group": "apps",
+     "kind": "ReplicaSet",
+     "namespace": "shop",
+     "name": "checkout-api-7d9f8c6b5",
+     "uid": "rs1"
+    }
+   ],
+   "health": {
+    "status": "Healthy"
+   },
+   "info": [
+    {
+     "name": "Containers",
+     "value": "1/1"
+    }
+   ],
+   "images": [
+    "registry.demo.invalid/shop/checkout-api:1.8.2"
+   ],
+   "createdAt": "2026-11-17T02:58:20Z"
+  },
+  {
+   "version": "v1",
+   "kind": "Service",
+   "namespace": "shop",
+   "name": "checkout-api",
+   "uid": "s1",
+   "health": {
+    "status": "Healthy"
+   }
+  },
+  {
+   "version": "v1",
+   "kind": "ConfigMap",
+   "namespace": "shop",
+   "name": "checkout-api-config",
+   "uid": "c1"
+  },
+  {
+   "group": "networking.k8s.io",
+   "version": "v1",
+   "kind": "Ingress",
+   "namespace": "shop",
+   "name": "checkout-api",
+   "uid": "i1",
+   "health": {
+    "status": "Healthy"
+   }
+  }
+ ]
+}

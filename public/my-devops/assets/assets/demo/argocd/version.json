@@ -1,0 +1,9 @@
+{
+  "Version": "v3.2.1+8c4ab63",
+  "BuildDate": "2025-11-04T20:46:31Z",
+  "GitCommit": "8c4ab63a9c6f4a5a8d0d0b6c2c4b9d1f4e3f2a10",
+  "GitTreeState": "clean",
+  "GoVersion": "go1.25.3",
+  "Compiler": "gc",
+  "Platform": "linux/amd64"
+}

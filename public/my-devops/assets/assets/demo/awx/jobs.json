@@ -1,0 +1,187 @@
+{
+ "count": 7,
+ "results": [
+  {
+   "id": 612,
+   "type": "job",
+   "name": "Rotate certificates",
+   "status": "running",
+   "created": "2026-11-17T03:15:00.000000Z",
+   "started": "2026-11-17T03:16:00.000000Z",
+   "finished": null,
+   "elapsed": 95.3,
+   "playbook": "certs.yml",
+   "launch_type": "manual",
+   "summary_fields": {
+    "job_template": {
+     "name": "Rotate certificates"
+    },
+    "inventory": {
+     "name": "prod"
+    },
+    "project": {
+     "name": "infra-playbooks"
+    },
+    "created_by": {
+     "username": "thomas"
+    }
+   }
+  },
+  {
+   "id": 611,
+   "type": "job",
+   "name": "Deploy checkout-api",
+   "status": "successful",
+   "created": "2026-11-17T02:53:00.000000Z",
+   "started": "2026-11-17T02:54:00.000000Z",
+   "finished": "2026-11-17T02:55:00.000000Z",
+   "elapsed": 95.3,
+   "playbook": "deploy.yml",
+   "launch_type": "scheduled",
+   "summary_fields": {
+    "job_template": {
+     "name": "Deploy checkout-api"
+    },
+    "inventory": {
+     "name": "shop"
+    },
+    "project": {
+     "name": "infra-playbooks"
+    },
+    "created_by": {
+     "username": "thomas"
+    }
+   }
+  },
+  {
+   "id": 605,
+   "type": "job",
+   "name": "Patch servers",
+   "status": "successful",
+   "created": "2026-11-17T00:18:00.000000Z",
+   "started": "2026-11-17T00:19:00.000000Z",
+   "finished": "2026-11-17T00:20:00.000000Z",
+   "elapsed": 95.3,
+   "playbook": "patch.yml",
+   "launch_type": "scheduled",
+   "summary_fields": {
+    "job_template": {
+     "name": "Patch servers"
+    },
+    "inventory": {
+     "name": "prod"
+    },
+    "project": {
+     "name": "infra-playbooks"
+    },
+    "created_by": {
+     "username": "thomas"
+    }
+   }
+  },
+  {
+   "id": 598,
+   "type": "job",
+   "name": "Rotate certificates",
+   "status": "successful",
+   "created": "2026-11-16T03:15:00.000000Z",
+   "started": "2026-11-16T03:16:00.000000Z",
+   "finished": "2026-11-16T03:17:00.000000Z",
+   "elapsed": 95.3,
+   "playbook": "certs.yml",
+   "launch_type": "manual",
+   "summary_fields": {
+    "job_template": {
+     "name": "Rotate certificates"
+    },
+    "inventory": {
+     "name": "prod"
+    },
+    "project": {
+     "name": "infra-playbooks"
+    },
+    "created_by": {
+     "username": "thomas"
+    }
+   }
+  },
+  {
+   "id": 590,
+   "type": "job",
+   "name": "Deploy checkout-api",
+   "status": "successful",
+   "created": "2026-11-16T02:18:00.000000Z",
+   "started": "2026-11-16T02:19:00.000000Z",
+   "finished": "2026-11-16T02:20:00.000000Z",
+   "elapsed": 95.3,
+   "playbook": "deploy.yml",
+   "launch_type": "manual",
+   "summary_fields": {
+    "job_template": {
+     "name": "Deploy checkout-api"
+    },
+    "inventory": {
+     "name": "shop"
+    },
+    "project": {
+     "name": "infra-playbooks"
+    },
+    "created_by": {
+     "username": "thomas"
+    }
+   }
+  },
+  {
+   "id": 570,
+   "type": "job",
+   "name": "Patch servers",
+   "status": "failed",
+   "created": "2026-11-10T03:18:00.000000Z",
+   "started": "2026-11-10T03:19:00.000000Z",
+   "finished": "2026-11-10T03:20:00.000000Z",
+   "elapsed": 95.3,
+   "playbook": "patch.yml",
+   "launch_type": "manual",
+   "summary_fields": {
+    "job_template": {
+     "name": "Patch servers"
+    },
+    "inventory": {
+     "name": "prod"
+    },
+    "project": {
+     "name": "infra-playbooks"
+    },
+    "created_by": {
+     "username": "thomas"
+    }
+   }
+  },
+  {
+   "id": 560,
+   "type": "job",
+   "name": "Rotate certificates",
+   "status": "successful",
+   "created": "2026-11-15T03:15:00.000000Z",
+   "started": "2026-11-15T03:16:00.000000Z",
+   "finished": "2026-11-15T03:17:00.000000Z",
+   "elapsed": 95.3,
+   "playbook": "certs.yml",
+   "launch_type": "manual",
+   "summary_fields": {
+    "job_template": {
+     "name": "Rotate certificates"
+    },
+    "inventory": {
+     "name": "prod"
+    },
+    "project": {
+     "name": "infra-playbooks"
+    },
+    "created_by": {
+     "username": "thomas"
+    }
+   }
+  }
+ ]
+}

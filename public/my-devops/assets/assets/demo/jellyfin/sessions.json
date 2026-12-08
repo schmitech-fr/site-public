@@ -1,0 +1,23 @@
+[
+ {
+  "Id": "s1",
+  "UserName": "Camille",
+  "DeviceName": "Salon TV",
+  "NowPlayingItem": {
+   "Name": "Le Voyage de Chihiro",
+   "RunTimeTicks": 75000000000
+  },
+  "PlayState": {
+   "PositionTicks": 30000000000,
+   "IsPaused": false
+  },
+  "TranscodingInfo": {
+   "VideoCodec": "h264"
+  }
+ },
+ {
+  "Id": "s2",
+  "UserName": "Thomas",
+  "DeviceName": "Pixel 8"
+ }
+]
