@@ -76,7 +76,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
     <a href="https://schmitech-fr.github.io/">{ui.privacy[lang]}</a>
   </footer>
   <script>
-    // Project modal: open from a capture (or #id), page through captures (buttons, swipe, ←/→), focus back to the tile on close.
+    // Project modal: open from a capture (or #id), page through captures (buttons, swipe, ←/→), focus back to the tile on close; Esc, × or the backdrop close it.
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let opener: HTMLElement | null = null;
     const track = (d: HTMLDialogElement) => d.querySelector<HTMLElement>('.pm-track')!;
@@ -110,6 +110,12 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
       b.addEventListener('click', () => open(b.dataset.open!, Number(b.dataset.i ?? 0), b)));
     document.querySelectorAll<HTMLDialogElement>('dialog.pm').forEach((d) => {
       d.querySelector('.pm-close')!.addEventListener('click', () => d.close());
+      // A click outside the box (on the dimmed backdrop) closes it.
+      d.addEventListener('click', (e) => {
+        if (e.target !== d) return;
+        const r = d.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+      });
       d.querySelectorAll<HTMLElement>('.pm-nav').forEach((b) => b.addEventListener('click', () => go(d, current(d) + Number(b.dataset.step))));
       track(d).addEventListener('scroll', () => {
         sync(d);
