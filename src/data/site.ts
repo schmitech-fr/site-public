@@ -34,6 +34,7 @@ export const kubetower: Project = {
     en: 'Kubernetes console for the desktop and the cluster, with in-cluster SSO. Extras: CronJob monitoring, requests and limits right-sizing.',
   },
   links: [
+    { label: { fr: 'Démo', en: 'Demo' }, href: '/kubetower/' },
     { label: { fr: 'Site', en: 'Website' }, href: 'https://thonicdev.github.io/kubetower-site/' },
   ],
   repo: 'thonicdev/kubetower',

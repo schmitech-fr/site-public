@@ -1,0 +1,4 @@
+/* The console's theme; Tailwind scans from the Vite root (demo/), so point it at the console's sources. */
+@import "../app/theme.css";
+@source "../ui/src";
+@source "../app";

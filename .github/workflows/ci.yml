@@ -18,7 +18,7 @@ jobs:
       - run: npx astro check
       - run: npm run build
       - name: No private data in the demos
-        run: python3 scripts/demo-guard.py check public/krow public/my-devops
+        run: python3 scripts/demo-guard.py check public/krow public/my-devops public/kubetower
       - name: GitHub links only to public repositories
         run: node scripts/check-public-repos.mjs
       - name: Links
