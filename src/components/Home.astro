@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from './Shot.astro';
+import { ui, kubetower, android, tools, stack, ALPHA_GROUP, playTesting, GITHUB, type Lang, type Link } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (l: Link['label']) => (typeof l === 'string' ? l : l[lang]);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const other = lang === 'fr' ? { href: `${base}/en/`, label: 'English', code: 'en' } : { href: `${base}/`, label: 'Français', code: 'fr' };
+const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et outils. Développement et infrastructure.' : 'Schmitech: KubeTower, Android apps and tools. Software and infrastructure.';
+---
+<Base lang={lang} title="Schmitech" description={description}>
+  <header class="top">
+    <h1>Schmitech</h1>
+    <p class="role">{ui.role[lang]}</p>
+    <nav class="links">
+      <a href={GITHUB}>GitHub</a>
+      <a href={other.href} hreflang={other.code} lang={other.code}>{other.label}</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>{ui.product[lang]}</h2>
+    <article class="item">
+      <div class="head"><h3>{kubetower.name}</h3><span class="meta">{kubetower.meta[lang]}</span></div>
+      <p>{kubetower.desc[lang]}</p>
+      <div class="links">{kubetower.links!.map((l) => <a href={l.href}>{L(l.label)}</a>)}</div>
+      <Shot id={kubetower.id} alt={`${kubetower.name}, ${ui.shot[lang].toLowerCase()}`} />
+    </article>
+  </section>
+
+  <section>
+    <h2>{ui.android[lang]}</h2>
+    {android.map((a) => (
+      <article class="item row">
+        <Shot id={a.id} kind="phone" alt={`${a.name}, ${ui.shot[lang].toLowerCase()}`} />
+        <div>
+          <div class="head"><h3>{a.name}</h3><span class="meta">{a.meta[lang]}</span></div>
+          <p>{a.desc[lang]}</p>
+          <div class="links">
+            <a href={ALPHA_GROUP} title={ui.alphaTitle[lang]}>{ui.alpha[lang]}</a>
+            <a href={playTesting(a.pkg!)} title={ui.playTitle[lang]}>{ui.play[lang]}</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section>
+    <h2>{ui.tools[lang]}</h2>
+    {tools.map((t) => (
+      <article class="item">
+        <div class="head"><h3>{t.name}</h3><span class="meta">{t.meta[lang]}</span></div>
+        <p>{t.desc[lang]}</p>
+        {t.links && <div class="links">{t.links.map((l) => <a href={l.href}>{L(l.label)}</a>)}</div>}
+        <Shot id={t.id} alt={`${t.name}, ${ui.shot[lang].toLowerCase()}`} />
+      </article>
+    ))}
+  </section>
+
+  <section>
+    <h2>{ui.stack[lang]}</h2>
+    <p class="stack">{stack.join(' · ')}</p>
+  </section>
+
+  <footer>
+    <span>© {new Date().getFullYear()} Schmitech</span>
+    <a href="https://schmitech-fr.github.io/">{ui.privacy[lang]}</a>
+  </footer>
+</Base>
