@@ -54,3 +54,8 @@ footer{color:var(--muted);font-size:.9rem;margin-top:4rem;border-top:1px solid v
   .grid:not(.two)>.card:nth-child(odd):last-child{grid-column:1/-1}
 }
 @media (max-width:639.98px){.grid:not(.two){grid-template-columns:1fr}}
+/* Several phone captures: swipe / scroll, the next one peeks at the edge. */
+.media.phone.strip{justify-content:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:1.5rem calc(50% - 100px) 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.media.phone.strip a{flex:0 0 200px;scroll-snap-align:center;line-height:0}
+.media.phone.strip img{width:100%}
+.media.phone.strip:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
