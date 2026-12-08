@@ -2,13 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Gallery from "./Gallery.astro";
 import Intro from "./Intro.astro";
-import Tags from "./Tags.astro";
-import { ui, kubetower, android, tools, ALPHA_GROUP, playTesting, GITHUB, SUPPORT_URL, githubLink, type Lang, type Link } from '../data/site';
+import Info from "./Info.astro";
+import Modal from "./Modal.astro";
+import { ui, kubetower, android, tools, GITHUB, SUPPORT_URL, type Lang } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const L = (l: Link['label']) => (typeof l === 'string' ? l : l[lang]);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const H = (h: string) => (h.startsWith('/') ? base + h : h);
 const alt = (n: string) => `${n}, ${ui.shot[lang].toLowerCase()}`;
 const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et outils. Développement et infrastructure.' : 'Schmitech: KubeTower, Android apps and tools. Software and infrastructure.';
 ---
@@ -36,10 +35,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
     <Gallery id={kubetower.id} alt={alt(kubetower.name)} kind="wide" eager />
     <div class="body">
       <h3>{kubetower.name}</h3>
-      <div class="meta">{kubetower.meta[lang]}</div>
-      <p>{kubetower.desc[lang]}</p>
-          <Tags p={kubetower} lang={lang} />
-      <div class="links">{[...(kubetower.links ?? []), ...githubLink(kubetower)].map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}</div>
+      <Info p={kubetower} lang={lang} />
     </div>
   </article>
 
@@ -50,16 +46,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
         <Gallery id={a.id} alt={alt(a.name)} />
         <div class="body">
           <h3>{a.name}</h3>
-          <div class="meta">{a.meta[lang]}</div>
-          <div class="badges"><span class="badge">Android</span><span class="badge soon" title={ui.soonTitle[lang]}>{ui.apple[lang]}</span></div>
-          <p>{a.desc[lang]}</p>
-          <Tags p={a} lang={lang} />
-          <div class="links">
-            {(a.links ?? []).map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}
-            <a href={ALPHA_GROUP} title={ui.alphaTitle[lang]}>{ui.alpha[lang]} →</a>
-            <a href={playTesting(a.pkg!)} title={ui.playTitle[lang]}>{ui.play[lang]} →</a>
-            {githubLink(a).map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}
-          </div>
+          <Info p={a} lang={lang} />
         </div>
       </article>
     ))}
@@ -72,19 +59,73 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
         <Gallery id={t.id} alt={alt(t.name)} kind="wide" />
         <div class="body">
           <h3>{t.name}</h3>
-          <div class="meta">{t.meta[lang]}</div>
-          <p>{t.desc[lang]}</p>
-          <Tags p={t} lang={lang} />
-          {[...(t.links ?? []), ...githubLink(t)].length > 0 && <div class="links">{[...(t.links ?? []), ...githubLink(t)].map((l) => <a href={H(l.href)}>{L(l.label)} →</a>)}</div>}
+          <Info p={t} lang={lang} />
         </div>
       </article>
     ))}
   </div>
 
 
+  <Modal p={kubetower} lang={lang} kind="wide" />
+  {android.map((a) => <Modal p={a} lang={lang} kind="phone" />)}
+  {tools.map((t) => <Modal p={t} lang={lang} kind="wide" />)}
+
   <footer>
     <span>© {new Date().getFullYear()} Schmitech</span>
     {SUPPORT_URL && <a href={SUPPORT_URL} title={ui.supportWhy[lang]}>{ui.support[lang]}</a>}
     <a href="https://schmitech-fr.github.io/">{ui.privacy[lang]}</a>
   </footer>
+  <script>
+    // Project modal: open from a capture (or #id), page through captures (buttons, swipe, ←/→), focus back to the tile on close.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let opener: HTMLElement | null = null;
+    const track = (d: HTMLDialogElement) => d.querySelector<HTMLElement>('.pm-track')!;
+    const count = (d: HTMLDialogElement) => d.querySelectorAll('.pm-slide').length;
+    const index = (d: HTMLDialogElement) => { const t = track(d); return t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0; };
+    function sync(d: HTMLDialogElement) {
+      const i = index(d), n = count(d);
+      const c = d.querySelector('.pm-count span'); if (c) c.textContent = String(i + 1);
+      d.querySelector<HTMLButtonElement>('.pm-nav.prev')?.toggleAttribute('disabled', i <= 0);
+      d.querySelector<HTMLButtonElement>('.pm-nav.next')?.toggleAttribute('disabled', i >= n - 1);
+    }
+    // Target index, kept while a smooth scroll runs so that quick repeated steps add up.
+    const target = new WeakMap<HTMLDialogElement, number>();
+    const settle = new WeakMap<HTMLDialogElement, number>();
+    const current = (d: HTMLDialogElement) => target.get(d) ?? index(d);
+    function go(d: HTMLDialogElement, i: number, smooth = true) {
+      const t = track(d), n = count(d), j = Math.max(0, Math.min(n - 1, i));
+      target.set(d, j);
+      t.scrollTo({ left: j * t.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'instant' });
+      if (!smooth) sync(d);
+    }
+    function open(id: string, i: number, from: HTMLElement | null) {
+      const d = document.getElementById(`pm-${id}`) as HTMLDialogElement | null;
+      if (!d || d.open) return;
+      opener = from ?? document.querySelector<HTMLElement>(`[data-open="${id}"]`);
+      d.showModal();
+      requestAnimationFrame(() => go(d, i, false));
+      if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
+    }
+    document.querySelectorAll<HTMLElement>('[data-open]').forEach((b) =>
+      b.addEventListener('click', () => open(b.dataset.open!, Number(b.dataset.i ?? 0), b)));
+    document.querySelectorAll<HTMLDialogElement>('dialog.pm').forEach((d) => {
+      d.querySelector('.pm-close')!.addEventListener('click', () => d.close());
+      d.querySelectorAll<HTMLElement>('.pm-nav').forEach((b) => b.addEventListener('click', () => go(d, current(d) + Number(b.dataset.step))));
+      track(d).addEventListener('scroll', () => {
+        sync(d);
+        clearTimeout(settle.get(d));
+        settle.set(d, window.setTimeout(() => target.delete(d), 150));
+      }, { passive: true });
+      d.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(d, current(d) + (e.key === 'ArrowRight' ? 1 : -1)); }
+      });
+      d.addEventListener('close', () => {
+        history.replaceState(null, '', location.pathname + location.search);
+        opener?.focus({ preventScroll: true }); opener = null;
+      });
+    });
+    const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id) open(id, 0, null); };
+    addEventListener('hashchange', fromHash);
+    fromHash();
+  </script>
 </Base>

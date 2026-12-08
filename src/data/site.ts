@@ -21,6 +21,9 @@ export const ui = {
   apple: { fr: 'iOS · bientôt', en: 'iOS · soon' },
   soonTitle: { fr: 'En préparation', en: 'In the works' },
   support: { fr: 'Soutenir', en: 'Support' },
+  close: { fr: 'Fermer', en: 'Close' },
+  prev: { fr: 'Capture précédente', en: 'Previous screenshot' },
+  next: { fr: 'Capture suivante', en: 'Next screenshot' },
   supportWhy: { fr: 'Les dons paient la signature des applis : compte Apple Developer (99 $/an) pour iOS et macOS, certificat Windows.', en: 'Donations pay for code signing: an Apple Developer account ($99/year) for iOS and macOS, a Windows certificate.' },
 } satisfies Record<string, T>;
 
