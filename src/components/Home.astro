@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Gallery from "./Gallery.astro";
 import Intro from "./Intro.astro";
 import Tags from "./Tags.astro";
-import { ui, kubetower, android, tools, stack, ALPHA_GROUP, playTesting, GITHUB, SUPPORT_URL, githubLink, type Lang, type Link } from '../data/site';
+import { ui, kubetower, android, tools, ALPHA_GROUP, playTesting, GITHUB, SUPPORT_URL, githubLink, type Lang, type Link } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (l: Link['label']) => (typeof l === 'string' ? l : l[lang]);
@@ -81,8 +81,6 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
     ))}
   </div>
 
-  <h2>{ui.stack[lang]}</h2>
-  <p class="stack">{stack.map((s) => <span>{s}</span>)}</p>
 
   <footer>
     <span>© {new Date().getFullYear()} Schmitech</span>
