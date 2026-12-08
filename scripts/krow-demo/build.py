@@ -136,6 +136,8 @@ def rewrite(text, cur_file, known):
         attr, q, link = m.groups()
         if attr == 'hx-get':
             return m.group(0)  # served by shim.js through the manifest
+        if attr == 'href' and re.match(r'(?i)\s*https?://', link):
+            return f'{attr}={q}#{q}'  # demo data links to fictional repositories
         n = norm(link, '/')
         if n is None:
             return m.group(0) if not link.startswith('/') else f'{attr}={q}#{q}'
