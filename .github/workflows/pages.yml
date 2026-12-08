@@ -21,11 +21,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # SITE/BASE: project site until schmitech.fr is wired (then SITE=https://schmitech.fr, BASE=/).
+      # Served at the root of schmitech.fr (custom domain of the Pages site).
       - run: npm run build
         env:
-          SITE: ${{ vars.SITE || 'https://schmitech-fr.github.io' }}
-          BASE: ${{ vars.BASE || '/site-public' }}
+          SITE: ${{ vars.SITE || 'https://schmitech.fr' }}
+          BASE: ${{ vars.BASE || '/' }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
