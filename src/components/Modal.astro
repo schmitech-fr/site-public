@@ -1,0 +1,31 @@
+---
+// Full-screen view of a project: its captures page by page, and the same name, text, badges and links as its tile.
+import { Image } from 'astro:assets';
+import Info from './Info.astro';
+import { shots } from '../lib/shots';
+import { ui, type Lang, type Project } from '../data/site';
+interface Props { p: Project; lang: Lang; kind: 'wide' | 'phone' }
+const { p, lang, kind } = Astro.props;
+const list = shots(p.id);
+const many = list.length > 1;
+---
+<dialog class:list={['pm', kind]} id={`pm-${p.id}`} aria-modal="true" aria-labelledby={`pm-${p.id}-t`}>
+  <div class="pm-stage">
+    <div class="pm-track" tabindex="-1">
+      {list.map((s, i) => (
+        <figure class="pm-slide">
+          <Image src={s} alt={`${p.name} ${i + 1}/${list.length}`} widths={kind === 'phone' ? [480, 960, 1440] : [960, 1600, 2400]}
+            sizes={kind === 'phone' ? '(max-width: 900px) 70vw, 30vw' : '(max-width: 900px) 100vw, calc(100vw - 400px)'} loading="lazy" decoding="async" />
+        </figure>
+      ))}
+    </div>
+    {many && <button type="button" class="pm-nav prev" data-step="-1" aria-label={ui.prev[lang]}>‹</button>}
+    {many && <button type="button" class="pm-nav next" data-step="1" aria-label={ui.next[lang]}>›</button>}
+    {many && <div class="pm-count" aria-live="polite"><span>1</span> / {list.length}</div>}
+  </div>
+  <aside class="pm-info">
+    <button type="button" class="pm-close" aria-label={ui.close[lang]} autofocus>×</button>
+    <h2 id={`pm-${p.id}-t`}>{p.name}</h2>
+    <Info p={p} lang={lang} />
+  </aside>
+</dialog>

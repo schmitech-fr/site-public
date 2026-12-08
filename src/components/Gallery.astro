@@ -1,23 +1,20 @@
 ---
-// Captures of one product: a scroll-snap strip when src/assets/captures/<id>/ holds several, else the single capture.
+// Captures on a tile: a scroll-snap strip when there are several. Each one opens the project's modal at that capture.
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import Shot from './Shot.astro';
+import { shots } from '../lib/shots';
 interface Props { id: string; alt: string; kind?: 'wide' | 'phone'; eager?: boolean }
 const { id, alt, kind = 'phone', eager = false } = Astro.props;
-const all = import.meta.glob<{ default: ImageMetadata }>('../assets/captures/*/*.{png,jpg,webp}', { eager: true });
-const shots = Object.entries(all).filter(([p]) => p.split('/').at(-2) === id).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
+const list = shots(id);
 const phone = kind === 'phone';
+const many = list.length > 1;
 ---
-{shots.length > 1 ? (
-  <div class:list={['media', kind, 'strip']} tabindex="0" role="region" aria-label={alt}>
-    {shots.map((s, i) => (
-      <a href={s.src} target="_blank" rel="noopener">
-        <Image src={s} alt={`${alt} ${i + 1}/${shots.length}`} widths={phone ? [320, 640] : [640, 1280, 1600]}
-          sizes={phone ? '200px' : '(max-width: 760px) 92vw, 700px'} loading={eager && i === 0 ? 'eager' : 'lazy'} />
-      </a>
+{list.length > 0 && (
+  <div class:list={['media', kind, { strip: many }]} tabindex={many ? '0' : undefined} role={many ? 'region' : undefined} aria-label={many ? alt : undefined}>
+    {list.map((s, i) => (
+      <button type="button" class="shot-btn" data-open={id} data-i={i} aria-haspopup="dialog" aria-label={many ? `${alt} ${i + 1}/${list.length}` : alt}>
+        <Image src={s} alt="" widths={phone ? [320, 640] : [640, 1280, 1600]}
+          sizes={phone ? (many ? '200px' : '260px') : '(max-width: 760px) 92vw, 700px'} loading={eager && i === 0 ? 'eager' : 'lazy'} />
+      </button>
     ))}
   </div>
-) : (
-  <Shot id={id} kind={kind} alt={alt} eager={eager} />
 )}
