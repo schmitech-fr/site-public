@@ -53,7 +53,8 @@ export const android: Project[] = [
 ];
 
 export const tools: Project[] = [
-  { id: 'krow', name: 'krow', meta: { fr: 'Go · Kubernetes', en: 'Go · Kubernetes' },
+  { id: 'krow', name: 'krow',
+    links: [{ label: { fr: 'Démo', en: 'Demo' }, href: '/krow/' }], meta: { fr: 'Go · Kubernetes', en: 'Go · Kubernetes' },
     desc: { fr: 'Code, paramètres et planning deviennent un Job Kubernetes ; chaque exécution est archivée.', en: 'Code, parameters and a schedule become a Kubernetes Job; every run is archived.' } },
   { id: 'notes', name: 'Notes', meta: { fr: 'Go, React · auto-hébergé', en: 'Go, React · self-hosted' },
     desc: { fr: 'Notes hors ligne, synchronisées, carnets chiffrés de bout en bout.', en: 'Offline notes, synced, end-to-end encrypted notebooks.' } },

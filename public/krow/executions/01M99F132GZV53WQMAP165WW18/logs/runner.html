@@ -1,0 +1,39 @@
+krow demo: this output was generated, and no runner ran. A fake Actions Runner Controller
+left this pod in the in-process cluster, and the real archiving watcher observed it.
+
+√ Connected to GitHub
+
+Current runner version: '2.328.0'
+2026-12-07 23:57:09Z: Listening for Jobs
+2026-12-07 23:57:13Z: Running job: build
+[WORKER 2026-12-07 23:57:14Z INFO Worker] Job message:
+[WORKER 2026-12-07 23:57:14Z INFO Worker]  {
+[WORKER 2026-12-07 23:57:14Z INFO Worker]     "github": {
+[WORKER 2026-12-07 23:57:14Z INFO Worker]       "t": 2,
+[WORKER 2026-12-07 23:57:14Z INFO Worker]       "d": [
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         {
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "k": "repository",
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "v": "acme/platform"
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         },
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         {
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "k": "run_id",
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "v": "19591858497"
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         },
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         {
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "k": "run_number",
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "v": "98"
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         },
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         {
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "k": "workflow",
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "v": "ci"
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         },
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         {
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "k": "server_url",
+[WORKER 2026-12-07 23:57:14Z INFO Worker]           "v": "https://github.com"
+[WORKER 2026-12-07 23:57:14Z INFO Worker]         }
+[WORKER 2026-12-07 23:57:14Z INFO Worker]       ]
+[WORKER 2026-12-07 23:57:14Z INFO Worker]     }
+[WORKER 2026-12-07 23:57:14Z INFO Worker]  }.
+##[error]Process completed with exit code 1.
+##[error]The operation was canceled.
+2026-12-07 23:59:19Z: Job build completed with result: Failed
