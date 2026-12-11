@@ -67,9 +67,10 @@ export const android: Project[] = [
 
 export const tools: Project[] = [
   { id: 'krow', name: 'krow',
+    repo: 'schmitech-fr/krow',
     links: [{ label: { fr: 'Démo', en: 'Demo' }, href: '/krow/' }], meta: { fr: 'Go', en: 'Go' },
-    desc: { fr: 'Un script devient un Job Kubernetes en un clic : code depuis Git, paramètres, planning cron. Chaque exécution se suit en direct et reste archivée.', en: 'A script becomes a Kubernetes Job in one click: code from Git, parameters, a cron schedule. Every run streams live and stays archived.' },
-    tags: { fr: ['Kubernetes', 'Jobs', 'planification', 'historique'], en: ['Kubernetes', 'Jobs', 'scheduling', 'history'] } },
+    desc: { fr: 'Kubernetes exécute, krow n’exécute rien : du code depuis Git, un runtime, des paramètres et un planning deviennent un Job ou un CronJob. Chaque exécution, playbooks Ansible compris, reste archivée.', en: 'Kubernetes executes, krow executes nothing: code from Git, a runtime, parameters and a schedule become a Job or a CronJob. Every run, Ansible playbooks included, stays archived.' },
+    tags: { fr: ['Kubernetes', 'Jobs', 'historique', 'open source'], en: ['Kubernetes', 'Jobs', 'history', 'open source'] } },
   { id: 'kubecron', name: 'KubeCron',
     repo: 'schmitech-fr/kubecron',
     meta: { fr: 'Go, htmx', en: 'Go, htmx' },
