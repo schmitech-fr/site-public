@@ -60,9 +60,9 @@ export const android: Project[] = [
     links: [{ label: { fr: 'Démo', en: 'Demo' }, href: '/my-devops/' }], meta: { fr: 'Flutter · alpha', en: 'Flutter · alpha' },
     desc: { fr: 'Votre stack DevOps d’un coup d’œil : Argo CD, Grafana, Vault, Proxmox, Kubernetes et une dizaine d’autres outils, avec les alertes et le fil d’activité.', en: 'Your DevOps stack at a glance: Argo CD, Grafana, Vault, Proxmox, Kubernetes and a dozen more tools, with alerts and an activity feed.' },
     tags: { fr: ['supervision', 'alertes', 'auto-hébergé'], en: ['monitoring', 'alerts', 'self-hosted'] } },
-  { id: 'budget', name: 'Budget', pkg: 'fr.schmitech.budget', meta: { fr: 'Flutter · alpha', en: 'Flutter · alpha' },
-    desc: { fr: 'Votre budget par enveloppes : dépenses, opérations programmées et reste à vivre, des réserves pour chaque projet, des objectifs d’épargne et le bilan de l’année. Sans compte et sans Internet.', en: 'Envelope budgeting: spending, scheduled payments and what’s left to live on, reserves for each plan, savings goals and the year in review. No account, no Internet.' },
-    tags: { fr: ['enveloppes', 'réserves', 'récurrences'], en: ['envelopes', 'reserves', 'recurring'] } },
+  { id: 'money', name: 'Money', pkg: 'fr.schmitech.money', meta: { fr: 'Flutter · alpha', en: 'Flutter · alpha' },
+    desc: { fr: 'Votre budget par enveloppes : dépenses, opérations programmées et rappels, reste à vivre, des réserves pour chaque projet, un objectif d’épargne et le bilan de l’année. Aucun compte à créer, aucune pub.', en: 'Envelope budgeting: spending, scheduled payments and reminders, what’s left to live on, reserves for each plan, a savings goal and the year in review. No account to create, no ads.' },
+    tags: { fr: ['enveloppes', 'réserves', 'rappels'], en: ['envelopes', 'reserves', 'reminders'] } },
 ];
 
 export const tools: Project[] = [
