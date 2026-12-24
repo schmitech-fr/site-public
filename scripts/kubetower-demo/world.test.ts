@@ -1,0 +1,143 @@
+// The demo tells one story: every name a page gives leads to an object, every count is the list's.
+import { describe, expect, it } from 'vitest';
+import { answer } from './answers';
+import { logs } from './console';
+import { all, CLUSTER, get, kinds, loadOf, NODES, podsOf } from './world';
+
+const api = `/api/c/${CLUSTER}`;
+const ask = (path: string, body?: unknown): any => {
+  const url = new URL(path, 'http://demo.invalid');
+  return answer(decodeURIComponent(url.pathname), url.searchParams, body);
+};
+const rows = (query: string): any[] => ask(`${api}/r/${query}`).data.rows;
+
+/** Every console address found anywhere in an answer. */
+function hrefs(value: unknown, found = new Set<string>()): Set<string> {
+  if (Array.isArray(value)) for (const one of value) hrefs(one, found);
+  else if (value !== null && typeof value === 'object') for (const [key, one] of Object.entries(value)) {
+    if (key === 'href' && typeof one === 'string') found.add(one); else hrefs(one, found);
+  }
+  return found;
+}
+/** What an address opens, asked as its page asks it; the reason it opens nothing, if so. */
+function dead(href: string): string | undefined {
+  const [path = '', query = ''] = href.split('?');
+  const [, , , kind = '', ...where] = path.split('/');
+  if (kind === 'x') return undefined;
+  const got = ask(kind === 'helm' ? `${api}/helm` : `${api}/r/${[kind, ...where].join('/')}${query === '' ? '' : `?${query}`}`);
+  if (got?.state !== 'ok') return href;
+  return where.length === 0 && kind !== 'helm' && got.data.rows.length === 0 ? `${href} (empty)` : undefined;
+}
+
+describe('the world', () => {
+  it('is a cluster of about three hundred pods that fits on its nodes', () => {
+    expect(all('pods').length).toBeGreaterThan(270);
+    expect(all('pods').length).toBeLessThan(340);
+    for (const node of NODES) {
+      const load = loadOf(node.name);
+      expect(load.pods, node.name).toBeLessThan(110);
+      expect(load.cpuAsked, node.name).toBeLessThan(node.cores * 1000);
+      expect(load.memoryAsked, node.name).toBeLessThan(node.gib * 1073741824);
+    }
+  });
+  it('names nothing that is not there', () => {
+    const lost: string[] = [];
+    for (const obj of kinds().flatMap(all)) {
+      for (const one of obj.relations) if (one.linkable && get(one.kind ?? '', one.namespace, one.name ?? '') === undefined) lost.push(`${obj.kind}/${obj.name} -> ${one.kind ?? ''}/${one.name ?? ''}`);
+      if (obj.owner !== undefined && obj.owner.title !== 'Cluster' && get(obj.owner.kind, obj.ns, obj.owner.name) === undefined) lost.push(`${obj.name} is owned by ${obj.owner.name}`);
+    }
+    expect(lost).toEqual([]);
+  });
+  it('fails in three places and no other', () => {
+    expect([...new Set(all('pods').filter((one) => one.pod?.phase === 'Running' && !one.pod.ready).map((one) => one.pod?.workload))].sort()).toEqual(['checkout-api', 'ledger-db']);
+    expect([...new Set(all('pods').filter((one) => (one.pod?.restarts ?? 0) > 1).map((one) => one.pod?.workload))].sort()).toEqual(['checkout-api', 'sessions']);
+    expect([...new Set(all('events').filter((one) => one.body.type === 'Warning').map((one) => one.about?.pod?.workload))].sort()).toEqual(['checkout-api', 'ledger-db']);
+  });
+});
+
+describe('the lists', () => {
+  it.each(kinds())('%s: a cell for each column, and each row opens', (kind) => {
+    const { data } = ask(`${api}/r/${kind}`);
+    expect(new Set(all(kind).map((one) => one.cells.length))).toEqual(new Set([data.columns.length]));
+    expect(data.rows).toHaveLength(all(kind).length);
+    for (const row of data.rows) {
+      const where = row.namespace === undefined ? row.name : `${row.namespace}/${row.name}`;
+      const query = `kind=${kind}${row.namespace === undefined ? '' : `&namespace=${row.namespace}`}&name=${row.name}`;
+      const { data: object } = ask(`${api}/r/${kind}/${where}`);
+      expect(ask(`${api}/manifest?${query}`).data.raw).toContain(`name: ${row.name}`);
+      expect(ask(`${api}/changes?${query}`).state).toBe('ok');
+      if (object.metrics !== undefined) expect(ask(object.metrics).data.series).toHaveLength(2);
+      if (object.data !== undefined) expect(ask(object.data).state).toBe('ok');
+    }
+  });
+  it('are narrowed by namespace, filter, search and selector', () => {
+    const shop = rows('pods?namespace=shop');
+    expect(new Set(shop.map((one) => one.namespace))).toEqual(new Set(['shop']));
+    expect(rows('pods?namespace=shop&namespace=payments').length).toBeGreaterThan(shop.length);
+    expect(rows('pods?filter=Status:CrashLoopBackOff').map((one) => one.name)).toHaveLength(3);
+    expect(rows('pods?search=ledger').every((one) => /ledger/.test(JSON.stringify(one)))).toBe(true);
+    expect(rows('pods?selector=app.kubernetes.io/name%3Dcart-api')).toHaveLength(9);
+    expect(ask(`${api}/r/pods?filter=Status:Running&filter=Node:worker-01`).data.filters).toHaveLength(2);
+    expect(rows('pods?search=nothing-like-this')).toEqual([]);
+  });
+});
+
+describe('the pages agree', () => {
+  const { data } = ask(`${api}/overview`);
+  it('the overview counts what the lists hold', () => {
+    for (const one of data.counts.items) expect(one.count, one.kind).toBe(rows(one.kind).length);
+    expect(data.phases.items.reduce((sum: number, one: any) => sum + one.count, 0)).toBe(rows('pods').length);
+    for (const one of data.phases.items) expect(dead(one.ref.href)).toBeUndefined();
+  });
+  it('the overview and the menu lead somewhere', () => {
+    expect([...hrefs(data), ...hrefs(ask(`${api}/nav`))].map(dead).filter(Boolean)).toEqual([]);
+  });
+  it('Argo CD carries objects the lists hold', () => {
+    const { applications } = ask(`/x/${CLUSTER}/argocd/`);
+    expect(applications.filter((one: any) => one.health !== 'Healthy').map((one: any) => one.name)).toEqual(['checkout-api']);
+    for (const one of applications) {
+      const { resources } = ask(`/x/${CLUSTER}/argocd/applications/${one.namespace}/${one.name}`);
+      expect(resources.length, one.name).toBeGreaterThan(2);
+      for (const each of resources) expect(get(each.path, each.namespace, each.name), `${one.name} ${each.name}`).toBeDefined();
+    }
+    const pod = podsOf('shop', 'checkout-api')[0];
+    expect(ask(`/x/${CLUSTER}/argocd/resource?kind=pods&namespace=shop&name=${pod?.name ?? ''}`).application.health).toBe('Degraded');
+  });
+  it('Postgres is the pods, claims and services of the lists', () => {
+    const { clusters } = ask(`/x/${CLUSTER}/cnpg/`);
+    expect(clusters.filter((one: any) => one.health !== 'healthy').map((one: any) => one.name)).toEqual(['ledger-db']);
+    for (const one of clusters) {
+      const at = `/x/${CLUSTER}/cnpg/clusters/${one.namespace}/${one.name}`;
+      const detail = ask(at);
+      for (const each of detail.members) { expect(get('pods', one.namespace, each.name)).toBeDefined(); expect(get('persistentvolumeclaims', one.namespace, each.data.claim)).toBeDefined(); }
+      expect(get('services', one.namespace, detail.writeService)).toBeDefined();
+      expect(get('services', one.namespace, detail.readService)).toBeDefined();
+      for (const table of ask(`${at}/tables`).tables) expect(ask(`${at}/tables/public/${table.name}`, { cursor: '' }).rows.length, table.name).toBeGreaterThan(0);
+      expect(ask(`${at}/lag`).replicas).toHaveLength(one.instances.length - 1);
+    }
+  });
+  it('Redis is the pods and services of the lists', () => {
+    for (const one of ask(`/x/${CLUSTER}/redis/`).namespaces.flatMap((each: any) => each.deployments.map((d: any) => ({ ns: each.name, ...d })))) {
+      expect(get('services', one.ns, one.name)).toBeDefined();
+      const at = `/x/${CLUSTER}/redis/instances/${String(one.ns)}/${String(one.name)}/6379`;
+      expect(ask(at).pod).toBe(one.nodes[0].name);
+      expect(ask(`${at}/key?key=${encodeURIComponent(ask(at).scan.keys[0].name)}`).key.entries.length).toBeGreaterThan(0);
+    }
+  });
+  it('every release opens, with its values and notes', () => {
+    for (const one of ask(`${api}/helm`).items) {
+      const at = `${api}/helm/${String(one.namespace)}/${String(one.name)}`;
+      expect(ask(at).data.manifest.lines.length, one.name).toBeGreaterThan(5);
+      expect(ask(`${at}/values?revision=1`).state).toBe('ok');
+      expect(ask(`${at}/notes?revision=1`).state).toBe('ok');
+    }
+  });
+  it('the crash says in its log what its settings lack', () => {
+    const pod = rows('pods?filter=Status:CrashLoopBackOff')[0];
+    const { first, next } = logs(new URLSearchParams({ kind: 'pods', namespace: 'shop', name: pod.name })) as NonNullable<ReturnType<typeof logs>>;
+    expect(first.some((one) => one.text.includes('PAYMENTS_TIMEOUT_MS'))).toBe(true);
+    expect(next).toBeUndefined();
+    expect(Object.keys(get('configmaps', 'shop', 'checkout-api-config')?.data ?? {})).not.toContain('PAYMENTS_TIMEOUT_MS');
+    for (const one of all('pods')) expect(logs(new URLSearchParams({ kind: 'pods', namespace: one.ns ?? '', name: one.name }))?.first.length, one.name).toBeGreaterThan(0);
+  });
+});

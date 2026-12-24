@@ -11,11 +11,12 @@ import { createQueryClient } from '../ui/src/query/client';
 import { buildRoutes } from '../ui/src/router/routes';
 import { ShellProvider } from '../ui/src/shell/ShellContext';
 
-import { ANSWERS, CLUSTER, REFUSED } from './answers';
+import { answer, CLUSTER } from './answers';
+import { logs } from './console';
 import { extras } from './extras';
-import { badge, flash, installDemo } from './shim';
+import { flash, installDemo } from './shim';
 
-installDemo(ANSWERS, REFUSED);
+installDemo(answer, logs);
 // Log out leads to a server's sign-in page: there is none here.
 watchLeaving(flash);
 
@@ -36,4 +37,3 @@ createRoot(root).render(
     </QueryClientProvider>
   </StrictMode>,
 );
-badge(__KT_SOURCE__);
