@@ -1,61 +1,69 @@
-// Read-only demo: every /api GET is answered from a fixed table, everything else is refused.
-// Installed before the console mounts. No request ever leaves the page.
+// Read-only demo: every read is answered inside the page, everything else is refused.
+// Installed before the console mounts. No request ever leaves the page; the document's policy says so too.
+import type { LogLine } from './console';
 
-type Answers = Readonly<Record<string, unknown>>;
+type Answer = (path: string, params: URLSearchParams, body: unknown) => unknown;
+type Logs = (params: URLSearchParams) => { first: LogLine[]; next?: (tick: number) => LogLine } | undefined;
 
 const problem = (status: number, code: string, message: string): Response =>
-  new Response(JSON.stringify({ state: 'refused', reason: { code, message } }), {
-    status,
-    headers: { 'Content-Type': 'application/problem+json' },
-  });
+  new Response(JSON.stringify({ code, message, state: 'refused', reason: { code, message } }), { status, headers: { 'Content-Type': 'application/problem+json' } });
 
+/** The reads nobody wrote an answer for. The checks fail when it is not empty. */
 export const missing = new Set<string>();
+/** The extras' reads that are POSTs, since a real one dials or carries a question. Named one by one: any other is refused. */
+const ASKING = /^\/x\/[^/]+\/(redis\/instances\/[^/]+\/[^/]+\/\d+(\/(probe|key))?|cnpg\/clusters\/[^/]+\/[^/]+\/(lag|stats|tables(\/[^/]+\/[^/]+)?))\/?$/;
 
-export function installDemo(answers: Answers, refused: readonly RegExp[]): void {
-  const real = window.fetch.bind(window);
-  window.fetch = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
-    const href = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-    const url = new URL(href, window.location.href);
+export function installDemo(answer: Answer, logs: Logs): void {
+  window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, window.location.href);
     const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase();
-    const api = url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/');
-    if (!api) return url.origin === window.location.origin ? real(input, init) : Promise.resolve(problem(403, 'forbidden', 'demo'));
-    if (method !== 'GET') { flash(); return Promise.resolve(problem(403, 'forbidden', 'Read-only demo')); }
     const path = decodeURIComponent(url.pathname);
-    if (refused.some((r) => r.test(path))) return Promise.resolve(problem(403, 'forbidden', 'Not in the demo'));
-    const body = answers[path];
-    if (body === undefined) {
-      missing.add(path);
-      return Promise.resolve(problem(404, 'absent', 'Not in the demo'));
-    }
-    return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    if (method !== 'GET' && !(method === 'POST' && ASKING.test(path))) { flash(); return problem(403, 'read_only', 'Demo · read-only'); }
+    const body = answer(path, url.searchParams, typeof init?.body === 'string' ? JSON.parse(init.body) : undefined);
+    if (body === undefined) { missing.add(`${method} ${path}${url.search}`); return problem(404, 'absent', 'Not in the demo'); }
+    const refused = body as { problem?: number; code: string; message: string };
+    if (typeof refused.problem === 'number') return problem(refused.problem, refused.code, refused.message);
+    return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
   };
 
-  // Terminals, exec, debug and node shells are WebSockets; log streams are EventSources. Neither connects.
+  // Terminals are WebSockets: none opens.
   class Closed extends EventTarget {
     readonly readyState = 3;
     onopen = null; onmessage = null; onclose = null; onerror = null;
     constructor() { super(); flash(); queueMicrotask(() => { this.dispatchEvent(new Event('error')); this.dispatchEvent(new Event('close')); }); }
     send(): void {} close(): void {}
   }
-  Object.assign(window, { WebSocket: Closed, EventSource: Closed });
+  // A log is an EventSource: the world writes it.
+  class LogSource extends EventTarget {
+    readyState = 0;
+    onopen: ((event: Event) => void) | null = null; onmessage: ((event: MessageEvent<string>) => void) | null = null; onerror: ((event: Event) => void) | null = null;
+    private timer: ReturnType<typeof setInterval> | undefined;
+    constructor(address: string | URL) {
+      super();
+      const url = new URL(address, window.location.href);
+      const found = url.pathname === '/api/logs' ? logs(url.searchParams) : undefined;
+      setTimeout(() => {
+        if (this.readyState === 2) return;
+        if (found === undefined) { missing.add(`EventSource ${url.pathname}${url.search}`); this.readyState = 2; this.onerror?.(new Event('error')); return; }
+        this.readyState = 1;
+        this.onopen?.(new Event('open'));
+        const stamps = url.searchParams.get('timestamps') === 'true';
+        const say = (one: LogLine) => this.tell({ type: 'line', at: one.at, container: one.container, text: stamps ? `${one.at} ${one.text}` : one.text });
+        found.first.forEach(say);
+        const { next } = found;
+        if (next === undefined || url.searchParams.get('follow') === 'false') { this.tell({ type: 'end' }); return; }
+        let tick = 0;
+        this.timer = setInterval(() => { say(next(tick)); tick++; }, 1400);
+      }, 60);
+    }
+    private tell(event: unknown): void { if (this.readyState === 1) this.onmessage?.(new MessageEvent('message', { data: JSON.stringify(event) })); }
+    close(): void { this.readyState = 2; clearInterval(this.timer); }
+  }
+  Object.assign(window, { WebSocket: Closed, EventSource: LogSource });
   Object.defineProperty(navigator, 'serviceWorker', { value: undefined, configurable: true });
   (window as unknown as { __ktDemoMissing: Set<string> }).__ktDemoMissing = missing;
 }
 
-function flash(): void {
-  const b = document.getElementById('kt-demo-badge');
-  if (!b) return;
-  b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { duration: 220 });
-}
-
-export function badge(source: string): void {
-  const b = document.createElement('a');
-  b.id = 'kt-demo-badge';
-  b.href = source;
-  b.target = '_blank';
-  b.rel = 'noopener';
-  b.title = 'AGPL-3.0 · source';
-  b.textContent = 'Demo · read-only';
-  b.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:2147483647;font:600 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:#1a1c22;color:#fff;opacity:.88;text-decoration:none';
-  document.body.appendChild(b);
+export function flash(): void {
+  document.getElementById('kt-demo-badge')?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { duration: 220 });
 }

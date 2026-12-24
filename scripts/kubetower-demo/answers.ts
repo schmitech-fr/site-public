@@ -1,29 +1,42 @@
-// One table of answers for the whole demo, assembled from the console's own invented
-// test fixtures (web/measure/*.fixture.ts). Nothing here was recorded from a cluster.
-import { OVERVIEW_CLUSTER } from '../measure/overview.fixture';
-import { listsAnswers, drawerAnswers } from '../measure/pods.fixture';
-import { EVENTS_ANSWERS } from '../measure/events.fixture';
-import { columnsAnswers } from '../measure/columns.fixture';
-import { lists, NAMESPACE_NAMES } from './data';
+// Every answer of the demo: the console served in a cluster, one cluster, one person signed in.
+// The world is world.ts; nothing here was recorded from a cluster.
+import { IN_CLUSTER_ANSWERS, OVERVIEW_CLUSTER } from '../measure/overview.fixture';
+import { SETTINGS_EXTRA_ITEMS } from '../measure/settings.fixture';
+import { shellReads } from '../measure/site.fixture';
+import { consoleAnswer, nav } from './console';
+import { extraAnswer } from './extra-answers';
+import { extras } from './extras';
+import { CLUSTER } from './world';
 
-export const CLUSTER = OVERVIEW_CLUSTER;
+type Table = Record<string, unknown>;
+const api = (path: string): string => `/api/c/${CLUSTER}${path}`;
+if (OVERVIEW_CLUSTER !== CLUSTER) throw new Error(`the fixtures are written for ${OVERVIEW_CLUSTER}`);
 
-const merged: Record<string, unknown> = {
-  ...drawerAnswers(),
-  ...columnsAnswers(),
-  ...EVENTS_ANSWERS(CLUSTER),
-  ...listsAnswers(),
-  ...lists(OVERVIEW_CLUSTER),
+const shell = { ...IN_CLUSTER_ANSWERS, ...shellReads([CLUSTER]) } as Table;
+const clusters = shell['/api/clusters'] as { items: Table[] };
+
+/** What does not depend on the world: the session, the settings, the menu. */
+const FIXED: Readonly<Table> = {
+  '/api/session': { ...(shell['/api/session'] as Table), identity: 'demo' },
+  '/api/auth/methods': shell['/api/auth/methods'],
+  '/api/capabilities': { ...(shell['/api/capabilities'] as Table), assistant: false, podExec: false, nodeShell: false, localShell: false, portForward: false },
+  '/api/clusters': { ...clusters, items: clusters.items.map((one) => ({ ...one, readOnly: true })) },
+  '/api/preferences': shell['/api/preferences'], '/api/forwards': shell['/api/forwards'], '/api/settings': shell['/api/settings'],
+  '/api/audit': { state: 'kept', acts: [], truncated: false },
+  '/api/health': { state: 'ok', data: { checks: [] } },
+  [api('/metrics/source')]: { source: '', editable: false, kind: 'prometheus', engine: 'prometheus', address: 'observability/prometheus:9090', transport: 'proxy', detail: 'service observability/prometheus:9090' },
+  [api('/settings/apps')]: { enabled: false, writable: false },
+  [api('/nav')]: nav(extras.flatMap(({ nav: one }) => (one ? [{ text: one.label, href: `/c/${CLUSTER}/${one.path}` }] : []))),
+  [api('/extensions')]: { state: 'ok', items: SETTINGS_EXTRA_ITEMS.filter((one) => extras.some((extra) => extra.key === one.key)).map((one) => ({ ...one, enabled: true })) },
+  [api('/extensions/suggestions')]: { state: 'empty', items: [] },
 };
-merged[`/api/c/${OVERVIEW_CLUSTER}/namespaces`] = { state: 'ok', items: NAMESPACE_NAMES.map((name) => ({ name })) };
-// The rail draws the tiles of the active bar: put every cluster on bar 1.
-const clusters = merged['/api/clusters'] as { items: Array<Record<string, unknown>> } | undefined;
-if (clusters) merged['/api/clusters'] = { ...clusters, items: clusters.items.filter((c) => c.name === OVERVIEW_CLUSTER).map((c) => ({ ...c, bar: 1 })) };
 
-export const ANSWERS: Readonly<Record<string, unknown>> = merged;
+// Refused whatever is known: they reach out, or reveal what a real console would guard.
+const REFUSED: readonly RegExp[] = [/\/ws\//, /^\/api\/forwards\/./, /^\/api\/(update|desktop|terminal|mcp|kubeconfig)/, /reveal/i, /^\/api\/c\/[^/]+\/env$/];
 
-// Never answered, even if a fixture exists: writes are refused anyway; these reveal or reach out.
-export const REFUSED: readonly RegExp[] = [
-  /\/ws\//, /^\/api\/forwards/, /^\/api\/(update|desktop|terminal|mcp|kubeconfig)/,
-  /\/r\/secrets\/./, /reveal/i, /credential/i, /password/i, /\/sql\b/i, /redis\/.*\/(value|key)/i,
-];
+/** The answer to a read; `undefined` is a route the demo forgot. */
+export function answer(path: string, params: URLSearchParams, body: unknown): unknown {
+  if (REFUSED.some((one) => one.test(path))) return { problem: 403, code: 'forbidden', message: 'Not in the demo' };
+  return FIXED[path] ?? (path.startsWith('/x/') ? extraAnswer(path, params, body) : consoleAnswer(path, params));
+}
+export { CLUSTER };
