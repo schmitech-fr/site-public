@@ -12,9 +12,8 @@ cp "$HERE"/{index.html,main.tsx,shim.ts,answers.ts,world.ts,console.ts,extra-ans
 printf 'declare const __KT_SOURCE__: string;\n' > "$WORK/web/demo/env.d.ts"
 cd "$WORK/web"
 # The fixtures are invented, but some look like a real network: documentation addresses
-# and generic node names before they reach the bundle.
+# before they reach the bundle. The check at the end refuses what is left.
 python3 -I "$HERE/../demo-guard.py" scrub measure
-sed -i -E 's/kubeworker([0-9]+)/worker-\1/g; s/kubemaster([0-9]*)/control-plane\1/g' measure/*.ts
 # A server's own paths and version, not a person's machine.
 sed -i -E "s#/home/user/\.local/state/kubetower#/var/lib/kubetower#; s#/home/user/\.kube/config#/etc/kubetower/kubeconfig#; s#kubetower 0\.4\.0 \([^)]*\)#kubetower $TAG#; s#withoutPassword: true#withoutPassword: false#" measure/site.fixture.ts
 # The filter's help and the changelog carry example addresses.
