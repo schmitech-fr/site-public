@@ -12,7 +12,7 @@ const items = (list: unknown[]) => ({ state: list.length === 0 ? 'empty' : 'ok',
 
 // `#` a figure, `?` filterable, `%` a gauge, `@` an address, `-` hidden until asked for.
 const COLUMNS: Record<string, string> = {
-  pods: 'Name,Namespace,#Ready,?Status,#Restarts,%CPU,%Memory,#Containers,-Controlled by,-@IP,?Node,-?QoS,#Age',
+  pods: 'Name,Namespace,#Ready,?Status,#Restarts,%CPU,%Memory,-#Containers,-Controlled by,-@IP,?Node,-?QoS,#Age',
   deployments: 'Name,Namespace,#Ready,#Up-to-date,#Available,Image,#Age', statefulsets: 'Name,Namespace,#Ready,#Up-to-date,Image,#Age',
   daemonsets: 'Name,Namespace,#Ready,#Up-to-date,#Available,Image,#Age', replicasets: 'Name,Namespace,#Ready,#Current,Image,-Controlled by,#Age',
   jobs: 'Name,Namespace,?Status,#Completions,#Duration,-Controlled by,#Age', cronjobs: 'Name,Namespace,Schedule,?State,#Active,#Last run,?Last result,#Next run,#Age',
@@ -26,7 +26,7 @@ const COLUMNS: Record<string, string> = {
 };
 /** Widths a person would leave the columns at, so the long names are read whole. */
 const WIDTHS: Record<string, Record<string, number>> = {
-  pods: { Name: 262, Namespace: 112, Ready: 82, Status: 172, Restarts: 88, CPU: 88, Memory: 92, Containers: 102, Node: 118, Age: 66 },
+  pods: { Name: 300, Namespace: 112, Ready: 82, Status: 172, Restarts: 88, CPU: 88, Memory: 92, Containers: 102, Node: 118, Age: 66 },
   deployments: { Name: 250, Namespace: 130, Ready: 64, 'Up-to-date': 90, Available: 80, Image: 400, Age: 60 },
 };
 interface Column { key: string; label: string; figure: boolean; filterable: boolean; [rest: string]: unknown }

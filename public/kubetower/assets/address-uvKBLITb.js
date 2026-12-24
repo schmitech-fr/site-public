@@ -1,0 +1,1 @@
+function e(e,n){return`${n}://${t(e)}`}function t(e){return function(e,t){let n=/^127\.0\.0\.1:(\d+)$/.exec(e)?.[1];return n===void 0||t!==`127.0.0.1`?e:`localhost:${n}`}(e.address,window.location.hostname)}export{e as n,t};
