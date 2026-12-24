@@ -1,8 +1,8 @@
 // The demo tells one story: every name a page gives leads to an object, every count is the list's.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { answer } from './answers';
 import { logs } from './console';
-import { all, CLUSTER, get, kinds, loadOf, NODES, podsOf } from './world';
+import { all, CLUSTER, falls, get, kinds, loadOf, NODES, podsOf } from './world';
 
 const api = `/api/c/${CLUSTER}`;
 const ask = (path: string, body?: unknown): any => {
@@ -87,7 +87,7 @@ describe('the pages agree', () => {
   it('the overview counts what the lists hold', () => {
     for (const one of data.counts.items) expect(one.count, one.kind).toBe(rows(one.kind).length);
     expect(data.phases.items.reduce((sum: number, one: any) => sum + one.count, 0)).toBe(rows('pods').length);
-    for (const one of data.phases.items) expect(dead(one.ref.href)).toBeUndefined();
+    for (const one of data.phases.items) expect(rows(`pods?filter=Status:${one.phase}`), one.phase).toHaveLength(one.count);
   });
   it('the overview and the menu lead somewhere', () => {
     expect([...hrefs(data), ...hrefs(ask(`${api}/nav`))].map(dead).filter(Boolean)).toEqual([]);
@@ -124,6 +124,25 @@ describe('the pages agree', () => {
       expect(ask(`${at}/key?key=${encodeURIComponent(ask(at).scan.keys[0].name)}`).key.entries.length).toBeGreaterThan(0);
     }
   });
+  it('sessions weighs the same wherever it is read', () => {
+    const mib = 963;
+    const { data: panel } = ask(ask(`${api}/r/pods/shop/sessions-0`).data.metrics);
+    const memory = panel.series.find((one: any) => one.key === 'memory');
+    expect(Math.round(memory.data.values.at(-1) / 1048576)).toBe(mib);
+    expect(memory.current.text).toBe(`${String(mib)} MiB`);
+    expect(ask(`/x/${CLUSTER}/redis/instances/shop/sessions/6379/probe`).overview.usedMemory).toBe(`${String(mib)}.0 MiB`);
+    const said = logs(new URLSearchParams({ kind: 'pods', namespace: 'shop', name: 'sessions-0', tailLines: '60' }))?.first.map((one) => one.text.replace(/^1:M \S+ /, '').replace(/[\d.]+/g, 'n')) ?? [];
+    expect(new Set(said).size).toBeGreaterThan(4);
+    expect(said.filter((one) => /[{}]/.test(one))).toEqual([]);
+  });
+  it('a CronJob ran when its schedule says', () => {
+    expect(falls('*/20 * * * *', 61, -1, 2)).toEqual([60, 40]);
+    expect(falls('0 */6 * * *', 361, 1, 1)).toEqual([720]);
+    for (const one of all('cronjobs')) {
+      const at = new Date(one.body.status.lastScheduleTime).getTime() / 60_000;
+      expect(falls(one.body.spec.schedule, Math.round(at), -1, 1), one.name).toEqual([Math.round(at)]);
+    }
+  });
   it('every release opens, with its values and notes', () => {
     for (const one of ask(`${api}/helm`).items) {
       const at = `${api}/helm/${String(one.namespace)}/${String(one.name)}`;
@@ -139,5 +158,18 @@ describe('the pages agree', () => {
     expect(next).toBeUndefined();
     expect(Object.keys(get('configmaps', 'shop', 'checkout-api-config')?.data ?? {})).not.toContain('PAYMENTS_TIMEOUT_MS');
     for (const one of all('pods')) expect(logs(new URLSearchParams({ kind: 'pods', namespace: one.ns ?? '', name: one.name }))?.first.length, one.name).toBeGreaterThan(0);
+  });
+});
+
+describe('at any hour', () => {
+  it.each(['00:03', '01:10', '02:04', '05:59', '12:00', '23:58'])('opened at %s UTC', async (hour) => {
+    vi.useFakeTimers({ now: new Date(`2027-01-31T${hour}:30Z`), toFake: ['Date'] });
+    vi.resetModules();
+    const then = await import('./world');
+    const asked = await import('./answers');
+    expect(then.all('pods')).toHaveLength(all('pods').length);
+    for (const one of then.all('jobs')) expect(one.min, one.name).toBeGreaterThan(0);
+    for (const one of (asked.answer(`/x/${CLUSTER}/cnpg/`, new URLSearchParams(), undefined) as any).clusters) expect(new Date(one.backup.lastSuccess).getTime()).toBeLessThan(Date.now());
+    vi.useRealTimers();
   });
 });

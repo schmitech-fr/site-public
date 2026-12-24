@@ -7,7 +7,7 @@ export default defineConfig((env) =>
   mergeConfig((base as (e: typeof env) => object)(env), {
     root: fileURLToPath(new URL('.', import.meta.url)),
     base: './',
-    define: { __KT_SOURCE__: JSON.stringify(process.env.KT_SOURCE ?? 'https://github.com/thonicdev/kubetower') },
+    define: { __KT_SOURCE__: JSON.stringify(process.env.KT_SOURCE ?? ''), __KT_CONSOLE__: JSON.stringify(process.env.KT_CONSOLE ?? '') },
     build: { outDir: process.env.KT_DEMO_OUT, emptyOutDir: true, sourcemap: false },
     publicDir: false,
   }),

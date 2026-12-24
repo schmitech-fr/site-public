@@ -10,15 +10,15 @@ const problem = (status: number, code: string, message: string): Response =>
 
 /** The reads nobody wrote an answer for. The checks fail when it is not empty. */
 export const missing = new Set<string>();
-/** The extras' reads that are POSTs, since a real one dials or carries a question. */
-const ASKING = /^\/x\/[^/]+\/(redis\/instances|cnpg\/clusters)\//;
+/** The extras' reads that are POSTs, since a real one dials or carries a question. Named one by one: any other is refused. */
+const ASKING = /^\/x\/[^/]+\/(redis\/instances\/[^/]+\/[^/]+\/\d+(\/(probe|key))?|cnpg\/clusters\/[^/]+\/[^/]+\/(lag|stats|tables(\/[^/]+\/[^/]+)?))\/?$/;
 
 export function installDemo(answer: Answer, logs: Logs): void {
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, window.location.href);
     const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase();
     const path = decodeURIComponent(url.pathname);
-    if (method !== 'GET' && !(method === 'POST' && ASKING.test(path) && !path.endsWith('/statement'))) { flash(); return problem(403, 'read_only', 'Demo · read-only'); }
+    if (method !== 'GET' && !(method === 'POST' && ASKING.test(path))) { flash(); return problem(403, 'read_only', 'Demo · read-only'); }
     const body = answer(path, url.searchParams, typeof init?.body === 'string' ? JSON.parse(init.body) : undefined);
     if (body === undefined) { missing.add(`${method} ${path}${url.search}`); return problem(404, 'absent', 'Not in the demo'); }
     const refused = body as { problem?: number; code: string; message: string };

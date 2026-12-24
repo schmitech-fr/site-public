@@ -21,7 +21,10 @@ installDemo(answer, logs);
 watchLeaving(flash);
 
 // Hash routing: a static host has no fallback for deep links, and the demo lives under a sub-path.
-if (!location.hash) location.replace(`#/c/${CLUSTER}`);
+// Nobody signs in here: the sign-in page's address opens the cluster too.
+const enter = () => { if (!location.hash || /^#\/login\b/.test(location.hash)) location.replace(`#/c/${CLUSTER}`); };
+enter();
+window.addEventListener('hashchange', enter);
 const router = createHashRouter(buildRoutes(extras));
 const root = document.getElementById('root');
 if (root === null) throw new Error('#root is missing');

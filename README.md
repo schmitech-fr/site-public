@@ -28,7 +28,7 @@ rm -rf public/my-devops && cp -r /tmp/md-static public/my-devops
 
 ## Démo KubeTower (`public/kubetower/`)
 
-Console réelle (tag de release) servie comme dans un cluster, en lecture seule. Tout vient d'un seul cluster inventé, `scripts/kubetower-demo/world.ts` (graine fixe, dates relatives à l'ouverture) : listes, fiches, journaux, Helm, Argo CD, Postgres et Redis en découlent. Écritures, terminaux et valeurs de secrets refusés ; aucune requête ne sort de la page (CSP). AGPL-3.0 : `LICENSE.txt` publié, le badge renvoie à la source du tag.
+Console réelle (tag de release) servie comme dans un cluster, en lecture seule. Tout vient d'un seul cluster inventé, `scripts/kubetower-demo/world.ts` (graine fixe, dates relatives à l'ouverture) : listes, fiches, journaux, Helm, Argo CD, Postgres et Redis en découlent. Écritures, terminaux et valeurs de secrets refusés ; aucune requête ne sort de la page (CSP). AGPL-3.0 : le badge mène à la source de la démo, à celle de la console, à `LICENSE.txt` et à `THIRD_PARTY_NOTICES.txt`, écrit par `build.sh` d'après les bibliothèques du build.
 
 `build.sh` lance `world.test.ts` (cohérence des pages entre elles) avant de construire. Sur la démo servie : `walk.mjs` (toutes les pages, échoue sur une lecture sans réponse) et `act.mjs` (gestes d'un visiteur).
 

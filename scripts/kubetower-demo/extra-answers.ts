@@ -6,7 +6,7 @@ import type { Tracked } from '../app/extras/argocd/tracked';
 import type { View as Report } from '../app/extras/argocd/report';
 import type { Detail, Lag, Overview as PostgresOverview, Rows, Stats, Summary, Tables } from '../app/extras/cnpg/data';
 import type { Deployment as RedisDeployment, Door, InstanceAnswer, Inventory, KeyDetail, KeyRow, Server } from '../app/extras/redis/data';
-import { all, between, chance, CLUSTER, get, hex, iso, LAG, podsOf, POSTGRES, REDIS, titles, versionsOf, WORKLOADS, type Obj, type Workload } from './world';
+import { all, between, chance, CLUSTER, falls, get, hex, iso, LAG, NOW, podsOf, POSTGRES, REDIS, titles, versionsOf, WORKLOADS, type Obj, type Workload } from './world';
 
 const DAY = 1440;
 const GIB = 1073741824;
@@ -97,11 +97,13 @@ function argocd(rest: string[], params: URLSearchParams): unknown {
 /* ---- CloudNativePG -------------------------------------------------------------------- */
 
 const behind = (w: Workload): boolean => w.name === LAG.cluster;
-/** Backups are nightly, at the same minute; the last one was a few hours ago. */
-const backupMinutes = (w: Workload, i: number): number => between(`${w.name}backup`, 280, 460) + i * DAY;
+/** Backups are nightly, at 02:00 UTC; the last one that has had the time to finish comes first. */
+const LAST_NIGHT = NOW / 60_000 - (falls('0 2 * * *', Math.floor(NOW / 60_000) - 12, -1, 1)[0] as number);
+const backupMinutes = (_: Workload, i: number): number => LAST_NIGHT + i * DAY;
 const backups = (w: Workload) => Array.from({ length: 14 }, (_, i) => {
-  const done = backupMinutes(w, i);
-  return { name: `${w.name}-nightly-${iso(done).slice(0, 10).replaceAll('-', '')}`, phase: 'completed', method: 'volumeSnapshot', createdAt: iso(done + 9), startedAt: iso(done + 8), stoppedAt: iso(done) };
+  const begun = backupMinutes(w, i);
+  const done = begun - between(`${w.name}${String(i)}took`, 4, 9);
+  return { name: `${w.name}-nightly-${iso(done).slice(0, 10).replaceAll('-', '')}`, phase: 'completed', method: 'volumeSnapshot', createdAt: iso(begun), startedAt: iso(begun), stoppedAt: iso(done) };
 });
 function summary(w: Workload): Summary {
   const pods = podsOf(w.ns, w.name);
@@ -111,7 +113,7 @@ function summary(w: Workload): Summary {
   return {
     namespace: w.ns, name: w.name, phase: late ? 'Waiting for the instances to become active' : 'Cluster in healthy state', ...(late ? { phaseReason: `Some instances are not yet active: ${LAG.instance}` } : {}),
     health: late ? 'degraded' : 'healthy', expected: w.replicas, ready: pods.filter((one) => one.pod?.ready).length, primary: `${w.name}-1`, target: `${w.name}-1`, timeline: 3, promotedAt: iso(between(`${w.name}up`, 20, 80) * DAY), instances,
-    archive: { state: 'ok' }, backup: { state: 'ok', expected: true, late: false, lastSuccess: iso(backupMinutes(w, 0)), scheduled: 1, recent: backups(w).slice(0, 7), total: 14 },
+    archive: { state: 'ok' }, backup: { state: 'ok', expected: true, late: false, lastSuccess: backups(w)[0]?.stoppedAt ?? '', scheduled: 1, recent: backups(w).slice(0, 7), total: 14 },
     certs: { state: 'ok', earliest: certificates.map((one) => one.expiresAt).sort()[0] as string, list: certificates }, image: `${w.image}:${w.version}`,
     nodesUsed: new Set(pods.map((one) => one.pod?.node)).size, poolers: 0, storageBytes: (w.disk ?? 0) * GIB, createdAt: iso(w.days * DAY),
   };

@@ -526,29 +526,43 @@ for (const [ns, name, host, service] of [
     body: { spec: { ingressClassName: 'nginx', tls: [{ hosts: [host], secretName: `${name}-tls` }], rules: [{ host, http: { paths: [{ path: '/', pathType: 'Prefix', backend: { service: { name: service, port: { number: port } } } }] } }] } } });
 }
 
-// Name, namespace, schedule, minutes since the last run, minutes between runs, seconds a run takes.
-for (const [name, ns, schedule, last, every, takes] of [
-  ['orders-export', 'shop', '15 * * * *', 34, 60, 94], ['abandoned-carts', 'shop', '*/30 * * * *', 12, 30, 41], ['price-refresh', 'shop', '0 */6 * * *', 191, 360, 262],
-  ['ledger-reconcile', 'payments', '0 3 * * *', 402, 1440, 731], ['session-cleanup', 'identity', '20 * * * *', 29, 60, 18], ['reindex-delta', 'search', '*/20 * * * *', 8, 20, 77],
-  ['carrier-rates', 'shipping', '0 5 * * *', 282, 1440, 53], ['daily-rollup', 'analytics', '0 1 * * *', 522, 1440, 1187],
+/** The minutes, counted from 1970 in UTC, at which a schedule of minutes and hours falls: `count` of them from `from`, going `step` by `step`. */
+export function falls(schedule: string, from: number, step: 1 | -1, count: number): number[] {
+  const [minute = '*', hour = '*'] = schedule.split(' ');
+  const on = (field: string, value: number) => field === '*' || (field.startsWith('*/') ? value % Number(field.slice(2)) === 0 : Number(field) === value);
+  const found: number[] = [];
+  for (let at = from; found.length < count; at += step) if (on(minute, at % 60) && on(hour, Math.floor(at / 60) % 24)) found.push(at);
+  return found;
+}
+const NOW_MINUTE = NOW / 60_000;
+// Name, namespace, schedule, seconds a run takes.
+for (const [name, ns, schedule, takes] of [
+  ['orders-export', 'shop', '15 * * * *', 94], ['abandoned-carts', 'shop', '*/30 * * * *', 41], ['price-refresh', 'shop', '0 */6 * * *', 262],
+  ['ledger-reconcile', 'payments', '0 3 * * *', 731], ['session-cleanup', 'identity', '20 * * * *', 18], ['reindex-delta', 'search', '*/20 * * * *', 77],
+  ['carrier-rates', 'shipping', '0 5 * * *', 53], ['daily-rollup', 'analytics', '0 1 * * *', 1187],
 ] as const) {
   const min = between(name, 45, 190) * DAY;
   const image = `${REGISTRY}/${ns}/${name}:1.${String(between(name, 2, 19))}.0`;
   const labels = { 'app.kubernetes.io/name': name, 'app.kubernetes.io/part-of': ns };
   const spec = { restartPolicy: 'Never', containers: [{ name: 'job', image, resources: { requests: { cpu: '100m', memory: '128Mi' } } }] };
-  const runs = [0, 1].map((n) => last + n * every);
-  add({ kind: 'cronjobs', ns, name, min, labels, cells: [name, ns, schedule, { text: 'Active', tone: 'ok' }, num(0), old(last), { text: 'Succeeded', tone: 'ok' }, { text: age(every - last), sort: every - last }, old(min)],
+  // The last two runs that have had the time to finish.
+  const starts = falls(schedule, Math.floor(NOW_MINUTE - takes / 60 - 1), -1, 2);
+  const runs = starts.map((at) => NOW_MINUTE - at);
+  const last = runs[0] as number;
+  const next = (falls(schedule, Math.floor(NOW_MINUTE) + 1, 1, 1)[0] as number) - NOW_MINUTE;
+  add({ kind: 'cronjobs', ns, name, min, labels, cells: [name, ns, schedule, { text: 'Active', tone: 'ok' }, num(0), old(last), { text: 'Succeeded', tone: 'ok' }, { text: age(next), sort: next }, old(min)],
     facts: [fact('Schedule', schedule), fact('Last run', iso(last)), fact('Last result', 'Succeeded', { tone: 'ok' }), fact('Concurrency', 'Forbid')],
-    relations: runs.map((run) => link('Owned by', 'jobs', ns, `${name}-${String(Math.floor((NOW / 60_000 - run)))}`, { role: 'Used by', detail: 'a run' })),
-    happenings: [event('Normal', 'SawCompletedJob', `Saw completed job: ${name}-${String(Math.floor(NOW / 60_000 - last))}, condition: Complete`, 'cronjob-controller', 1, last - takes / 60, last - takes / 60)],
+    relations: starts.map((at) => link('Owned by', 'jobs', ns, `${name}-${String(at)}`, { role: 'Used by', detail: 'a run' })),
+    happenings: [event('Normal', 'SawCompletedJob', `Saw completed job: ${name}-${String(starts[0])}, condition: Complete`, 'cronjob-controller', 1, last - takes / 60, last - takes / 60)],
     body: { spec: { schedule, concurrencyPolicy: 'Forbid', successfulJobsHistoryLimit: 2, jobTemplate: { spec: { backoffLimit: 3, template: { spec } } } }, status: { lastScheduleTime: iso(last), lastSuccessfulTime: iso(last - takes / 60) } } });
-  for (const run of runs) {
-    const job = `${name}-${String(Math.floor(NOW / 60_000 - run))}`;
+  for (const [n, start] of starts.entries()) {
+    const run = NOW_MINUTE - start;
+    const job = `${name}-${String(start)}`;
     const owned = { ...labels, 'batch.kubernetes.io/job-name': job };
     const seconds = takes + between(job, -4, 9);
     const took = seconds < 120 ? `${String(seconds)}s` : `${String(Math.floor(seconds / 60))}m${String(seconds % 60)}s`;
-    const podName = `${job}-${letters(name + String(run), 5)}`;
-    const node = (WORKERS[hash(name + String(run)) % WORKERS.length] as NodeSpec).name;
+    const podName = `${job}-${letters(job, 5)}`;
+    const node = (WORKERS[hash(name + String(n)) % WORKERS.length] as NodeSpec).name;
     const ran = { state: 'terminated', ready: false, reason: 'Completed', exitCode: 0, restarts: 0 };
     add({ kind: 'jobs', ns, name: job, min: run, labels: owned, owner: { kind: 'cronjobs', title: 'CronJob', name }, cells: [job, ns, { text: 'Complete', tone: 'ok' }, ready(1, 1), { text: took, sort: seconds }, `CronJob/${name}`, old(run)],
       facts: [fact('Status', 'Complete', { tone: 'ok' }), fact('Completions', '1/1'), fact('Duration', took)], relations: [link('Controlled by', 'cronjobs', ns, name, { label: `CronJob/${name}` }), link('Pod', 'pods', ns, podName)],

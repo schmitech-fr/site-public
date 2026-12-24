@@ -219,6 +219,8 @@ function changes(obj: Obj): unknown {
 
 /* ---- measurements ------------------------------------------------------------------------------ */
 
+/** The share of its memory `sessions` held `ago` minutes ago, since its restart 184 minutes ago. */
+const climbed = (ago: number): number => 0.36 + 0.64 * Math.sqrt(Math.max(0, 184 - ago) / 184);
 const WINDOWS: Record<string, [minutes: number, step: number]> = { '1h': [60, 60], '6h': [360, 300], '24h': [1440, 900], '7d': [10_080, 7200] };
 /** A line that ends on what the lists say now: a day's rhythm, a little noise, and the story if there is one. */
 export function line(seed: string, now: number, ceiling: number, minutes: number, step: number, story?: Usage['story'], born = Infinity): (number | null)[] {
@@ -228,12 +230,12 @@ export function line(seed: string, now: number, ceiling: number, minutes: number
     const ago = ((points - 1 - i) * step) / 60;
     if (ago > born) return null;
     const noise = (chance(`${seed}${String(Math.round(ago / (step / 60)))}${String(step)}`) - 0.5) * 0.05;
+    if (i === points - 1) return Math.round(now);
     if (story === 'climb') {
       // Fills from its last restart, 184 minutes ago; before that, up to the limit.
       const since = ago <= 184 ? (184 - ago) / 184 : 1 - (((ago - 184) % 1900) / 1900) * 0.7;
-      return Math.round(Math.min(ceiling * 0.995, (ago <= 184 ? now * (0.36 + 0.64 * Math.sqrt(since)) : ceiling * (0.3 + 0.69 * since)) * (1 + noise / 6)));
+      return Math.round(Math.min(ceiling * 0.995, (ago <= 184 ? now * climbed(ago) : ceiling * (0.3 + 0.69 * since)) * (1 + noise / 6)));
     }
-    if (i === points - 1) return Math.round(now);
     return Math.max(0, Math.round(Math.min(ceiling, now * (1 + wave(ago) - wave(0) + noise))));
   });
 }
@@ -261,6 +263,8 @@ const PATHS: Record<string, string[]> = {
   'auth-api': ['/oauth/token', '/v1/sessions', '/v1/userinfo'], 'search-api': ['/v1/search', '/v1/suggest'],
 };
 const INFRA = ['reconciled in {ms}ms', 'cache synced, {n} objects', 'request completed in {ms}ms', 'compaction finished in {ms}ms', 'flushed {n} entries', 'health check ok'];
+/** What a Redis says around each save, and how full it is. */
+const SAVING = ['* {n} changes in 60 seconds. Saving...', '* Background saving started by pid {pid}', '# used_memory {used}M is close to maxmemory 973.00M', '* DB saved on disk', '* Fork CoW for RDB: current {cow} MB, peak {cow} MB, average {cow} MB', '* Background saving terminated with success'];
 /** The line of a container `ago` seconds ago; the same line whoever asks. */
 function said(obj: Obj, container: string, ago: number): string {
   const stamp = new Date(NOW - ago * 1000).toISOString();
@@ -268,7 +272,12 @@ function said(obj: Obj, container: string, ago: number): string {
   const ms = between(seed, 3, 96);
   const workload = obj.pod?.workload ?? '';
   const json = (level: string, message: string, more: Record<string, unknown> = {}) => JSON.stringify({ time: stamp, level, msg: message, ...more });
-  if (workload === 'sessions') return ago % 4 < 1 ? `1:M ${stamp} # used_memory 963.00M is close to maxmemory 973.00M` : `1:M ${stamp} * ${String(between(seed, 100, 900))} changes in 60 seconds. Saving...`;
+  if (workload === 'sessions') {
+    const used = Math.min(972, ((obj.usage?.memory ?? 0) / 1048576) * climbed(ago / 60)).toFixed(2);
+    const turn = (((Math.floor((NOW / 1000 - ago) / EVERY) % SAVING.length) + SAVING.length) % SAVING.length);
+    const text = (SAVING[turn] as string).replace('{used}', used).replace('{n}', String(between(seed, 10_000, 19_000))).replace('{pid}', String(between(seed, 200, 900))).replaceAll('{cow}', String(between(seed, 9, 38)));
+    return `1:M ${stamp} ${text}`;
+  }
   if (workload.endsWith('-db')) {
     if (obj.name === 'ledger-db-3') return json(ago % 3 < 1 ? 'warning' : 'info', ago % 3 < 1 ? 'replication lag above the readiness limit' : 'restored WAL file from archive', { logger: 'wal-receiver', instance: obj.name, lag_seconds: Math.round(1284 - ago / 5) });
     return json('info', chance(seed) > 0.5 ? 'checkpoint complete' : 'automatic vacuum of table "app.public.orders"', { logger: 'postgres', instance: obj.name, duration_ms: ms * 9 });
@@ -376,7 +385,8 @@ export function overview(): unknown {
     const healthy = well(kind);
     return { kind, label: titles[kind]?.[2], count: total, ref: at(titles[kind]?.[2] ?? kind, page(kind)), ...(judged ? { healthy, tone: healthy === total ? 'ok' : 'warn', ...(healthy === total ? {} : { note: `${String(total - healthy)} not ready` }) } : {}) };
   };
-  const phases = (['Running', 'Succeeded'] as const).map((phase) => ({ phase, count: pods.filter((one) => one.pod?.phase === phase).length, tone: phase === 'Running' ? 'ok' : 'muted', ref: at(phase, `${page('pods')}?filter=${encodeURIComponent(`Status:${phase === 'Running' ? 'Running' : 'Completed'}`)}`) }));
+  // By the status the list shows, so that each count is the filtered list's.
+  const phases = (['Running', 'CrashLoopBackOff', 'Completed'] as const).map((status) => ({ phase: status, count: pods.filter((one) => one.pod?.status === status).length, tone: status === 'Running' ? 'ok' : status === 'Completed' ? 'muted' : 'bad' }));
   const top = (key: 'cpu' | 'memory') => pods.filter((one) => one.usage !== undefined).sort((a, b) => (b.usage?.[key] ?? 0) - (a.usage?.[key] ?? 0)).slice(0, 5)
     .map((one) => ({ ref: at(`${one.ns ?? ''}/${one.name}`, pathOf(one)), reading: reading(one.usage?.[key] ?? 0, key === 'cpu' ? coresText(one.usage?.cpu ?? 0) : mib(one.usage?.memory ?? 0)) }));
   const checkout = get('deployments', 'shop', 'checkout-api') as Obj;
