@@ -5,16 +5,19 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createHashRouter, RouterProvider } from 'react-router';
 
+import { watchLeaving } from '../ui/src/auth/leave';
 import { KeyboardStack } from '../ui/src/keyboard/KeyboardStack';
 import { createQueryClient } from '../ui/src/query/client';
 import { buildRoutes } from '../ui/src/router/routes';
 import { ShellProvider } from '../ui/src/shell/ShellContext';
-import { extras } from '../app/extras';
 
 import { ANSWERS, CLUSTER, REFUSED } from './answers';
-import { badge, installDemo } from './shim';
+import { extras } from './extras';
+import { badge, flash, installDemo } from './shim';
 
 installDemo(ANSWERS, REFUSED);
+// Log out leads to a server's sign-in page: there is none here.
+watchLeaving(flash);
 
 // Hash routing: a static host has no fallback for deep links, and the demo lives under a sub-path.
 if (!location.hash) location.replace(`#/c/${CLUSTER}`);

@@ -8,13 +8,19 @@ REPO=$1 TAG=$2 OUT=$(readlink -f "$3")
 WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
 git -C "$REPO" archive "$TAG" web CHANGELOG.md LICENSE internal/web/static/pwa/icon.svg | tar -x -C "$WORK"
 mkdir -p "$WORK/web/demo"
-cp "$HERE"/{index.html,main.tsx,shim.ts,answers.ts,data.ts,demo.css,vite.demo.config.ts} "$WORK/web/demo/"
+cp "$HERE"/{index.html,main.tsx,shim.ts,answers.ts,data.ts,extras.ts,demo.css,vite.demo.config.ts} "$WORK/web/demo/"
 printf 'declare const __KT_SOURCE__: string;\n' > "$WORK/web/demo/env.d.ts"
 cd "$WORK/web"
 # The fixtures are invented, but some look like a real network: documentation addresses
 # and generic node names before they reach the bundle.
 python3 -I "$HERE/../demo-guard.py" scrub measure
 sed -i -E 's/kubeworker([0-9]+)/worker-\1/g; s/kubemaster([0-9]*)/control-plane\1/g' measure/*.ts
+# Argo CD's answers are not exported at 0.9.2.
+grep -q '^export const ARGOCD_ANSWERS' measure/extras.fixture.ts || sed -i 's/^const ARGOCD_ANSWERS/export const ARGOCD_ANSWERS/' measure/extras.fixture.ts
+# A server's own paths and version, not a person's machine.
+sed -i -E "s#/home/user/\.local/state/kubetower#/var/lib/kubetower#; s#/home/user/\.kube/config#/etc/kubetower/kubeconfig#; s#kubetower 0\.4\.0 \([^)]*\)#kubetower $TAG#; s#withoutPassword: true#withoutPassword: false#" measure/site.fixture.ts
+# The filter's help and the changelog carry example addresses.
+sed -i -E 's/\b10\.0\.(0\.0|1\.7)/203.0.113.\1/g; s/203\.0\.113\.0\.0\/16/203.0.113.0\/24/g; s/203\.0\.113\.1\.7/203.0.113.7/g' ui/src/pages/resources/filterText.ts ../CHANGELOG.md
 npx -y pnpm@12.25.1 install --frozen-lockfile >/dev/null
 KT_SOURCE="https://github.com/thonicdev/kubetower/tree/$TAG" KT_DEMO_OUT="$OUT" npx vite build --config demo/vite.demo.config.ts --logLevel warn
 cp "$WORK/LICENSE" "$OUT/LICENSE.txt"
