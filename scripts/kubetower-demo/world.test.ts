@@ -44,7 +44,7 @@ describe('the world', () => {
     const lost: string[] = [];
     for (const obj of kinds().flatMap(all)) {
       for (const one of obj.relations) if (one.linkable && get(one.kind ?? '', one.namespace, one.name ?? '') === undefined) lost.push(`${obj.kind}/${obj.name} -> ${one.kind ?? ''}/${one.name ?? ''}`);
-      if (obj.owner !== undefined && obj.owner.title !== 'Cluster' && get(obj.owner.kind, obj.ns, obj.owner.name) === undefined) lost.push(`${obj.name} is owned by ${obj.owner.name}`);
+      if (obj.owner !== undefined && !['Cluster', 'StrimziPodSet'].includes(obj.owner.title) && get(obj.owner.kind, obj.ns, obj.owner.name) === undefined) lost.push(`${obj.name} is owned by ${obj.owner.name}`);
     }
     expect(lost).toEqual([]);
   });
@@ -123,6 +123,65 @@ describe('the pages agree', () => {
       expect(ask(at).pod).toBe(one.nodes[0].name);
       expect(ask(`${at}/key?key=${encodeURIComponent(ask(at).scan.keys[0].name)}`).key.entries.length).toBeGreaterThan(0);
     }
+  });
+  it('Kafka is the pods, claims, services and secrets of the lists', () => {
+    const { clusters } = ask(`/x/${CLUSTER}/kafka/`);
+    expect(clusters.map((one: any) => one.name)).toEqual(['clickstream', 'events']);
+    for (const one of clusters) {
+      const at = `/x/${CLUSTER}/kafka/clusters/${String(one.namespace)}/${String(one.name)}`;
+      const detail = ask(at);
+      const state = ask(`${at}/brokers`, {});
+      expect(get('services', one.namespace, `${String(one.name)}-kafka-bootstrap`)).toBeDefined();
+      for (const user of detail.users) expect(get('secrets', one.namespace, user.name), user.name).toBeDefined();
+      expect(state.brokers.reduce((sum: number, b: any) => sum + b.leaders, 0)).toBe(state.topics.reduce((sum: number, t: any) => sum + t.partitions, 0));
+      for (const b of state.brokers) {
+        expect(get('pods', one.namespace, b.pod)?.pod?.node).toBe(detail.nodes[b.id].node);
+        const claim = get('persistentvolumeclaims', one.namespace, `data-${String(b.pod)}`);
+        const taken = Math.round((1 - b.disk.usable / b.disk.total) * 100);
+        expect(claim?.facts.find((f) => f.label === 'Used')?.value).toBe(`${String(taken)}%`);
+        // The topics are what the volume holds, with little beside them.
+        const held = (b.disk.used / b.disk.total) * 100;
+        expect(held, one.name).toBeLessThan(taken); expect(held, one.name).toBeGreaterThan(taken - 3);
+      }
+    }
+  });
+  it('a consumer group is the pods of its service, and its lag the messages it has not read', () => {
+    for (const [ns, name] of [['kafka', 'events'], ['analytics', 'clickstream']]) {
+      const at = `/x/${CLUSTER}/kafka/clusters/${String(ns)}/${String(name)}`;
+      const { groups } = ask(`${at}/groups`, {});
+      for (const g of groups) {
+        const d = ask(`${at}/group`, { group: g.id });
+        expect(d.group).toEqual(g);
+        expect(d.members.length, g.id).toBe(g.id === 'daily-rollup' ? 0 : all('pods').filter((one) => one.pod?.workload === g.id).length);
+        for (const m of d.members) { expect(get('pods', all('pods').find((one) => one.name === m.client)?.ns, m.client)?.pod?.ip).toBe(m.host); expect(d.partitions.filter((p: any) => p.member === m.id)).toHaveLength(m.partitions); }
+        expect(d.partitions.reduce((sum: number, p: any) => sum + p.lag, 0)).toBe(g.lag);
+        for (const p of d.partitions) {
+          const there = ask(`${at}/topic`, { topic: p.topic }).partitions[p.partition];
+          expect(p.end).toBe(there.end); expect(p.committed).toBeGreaterThanOrEqual(there.begin); expect(p.committed).toBeLessThanOrEqual(p.end);
+        }
+      }
+      expect(Object.keys(all('configmaps').find((one) => one.name === 'cart-api-config')?.data ?? {})).toContain('KAFKA_BROKERS');
+    }
+  });
+  it('the messages of a topic go on page after page, both ways', () => {
+    const at = `/x/${CLUSTER}/kafka/clusters/kafka/events/messages`;
+    const seen = new Set<string>();
+    let next: any[] = [];
+    let before = Infinity;
+    for (let page = 0; page < 3; page++) {
+      const got = ask(at, { topic: 'order.placed', from: 'newest', at: next });
+      expect(got.messages).toHaveLength(100);
+      for (const m of got.messages) { expect(m.timestamp).toBeLessThanOrEqual(before); before = m.timestamp; const id = `${String(m.partition)}/${String(m.offset)}`; expect(seen.has(id)).toBe(false); seen.add(id); }
+      next = got.next;
+    }
+    const time = Date.now() - 3_600_000;
+    const since = ask(at, { topic: 'order.placed', from: 'time', time, at: [] }).messages;
+    expect(since[0].timestamp).toBeGreaterThanOrEqual(time); expect(since[0].timestamp).toBeLessThan(time + 60_000);
+    const first = ask(at, { topic: 'order.placed.dead-letter', from: 'offset', offset: 0, at: [] });
+    expect(first.next).toEqual([]); expect(first.messages.length).toBeGreaterThan(10); expect(first.messages.length).toBeLessThan(100);
+    const key = atob(first.messages[3].key);
+    expect(ask(at, { topic: 'order.placed.dead-letter', from: 'newest', search: key.toLowerCase(), at: [] }).messages.map((m: any) => m.offset)).toEqual([first.messages[3].offset]);
+    expect(ask(at, { topic: '__consumer_offsets', from: 'newest', at: [] }).problem).toBe(403);
   });
   it('sessions weighs the same wherever it is read', () => {
     const mib = 963;

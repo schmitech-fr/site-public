@@ -15,6 +15,12 @@ if (OVERVIEW_CLUSTER !== CLUSTER) throw new Error(`the fixtures are written for 
 const shell = { ...IN_CLUSTER_ANSWERS, ...shellReads([CLUSTER]) } as Table;
 const clusters = shell['/api/clusters'] as { items: Table[] };
 
+/** The fixtures' list was written before this extra. */
+const KAFKA_EXTRA = {
+  key: 'kafka', label: 'Kafka Explorer', summary: 'See every Kafka cluster Strimzi runs: brokers, topics, partitions, replicas in sync, sizes and configuration, consumer groups and their lag, ACLs, and messages where a setting allows them. Read-only.', enabled: true, pinned: false, writable: true,
+  settings: [{ key: 'messages', label: 'Messages', kind: 'choice', perCluster: true, value: false, default: false, placeholder: 'off', text: 'on', options: [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }] }],
+} satisfies (typeof SETTINGS_EXTRA_ITEMS)[number];
+
 /** What does not depend on the world: the session, the settings, the menu. */
 const FIXED: Readonly<Table> = {
   '/api/session': { ...(shell['/api/session'] as Table), identity: 'demo' },
@@ -27,7 +33,7 @@ const FIXED: Readonly<Table> = {
   [api('/metrics/source')]: { source: '', editable: false, kind: 'prometheus', engine: 'prometheus', address: 'observability/prometheus:9090', transport: 'proxy', detail: 'service observability/prometheus:9090' },
   [api('/settings/apps')]: { enabled: false, writable: false },
   [api('/nav')]: nav(extras.flatMap(({ nav: one }) => (one ? [{ text: one.label, href: `/c/${CLUSTER}/${one.path}` }] : []))),
-  [api('/extensions')]: { state: 'ok', items: SETTINGS_EXTRA_ITEMS.filter((one) => extras.some((extra) => extra.key === one.key)).map((one) => ({ ...one, enabled: true })) },
+  [api('/extensions')]: { state: 'ok', items: [...SETTINGS_EXTRA_ITEMS, KAFKA_EXTRA].filter((one) => extras.some((extra) => extra.key === one.key)).map((one) => ({ ...one, enabled: true })) },
   [api('/extensions/suggestions')]: { state: 'empty', items: [] },
 };
 

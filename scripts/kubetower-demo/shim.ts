@@ -11,7 +11,7 @@ const problem = (status: number, code: string, message: string): Response =>
 /** The reads nobody wrote an answer for. The checks fail when it is not empty. */
 export const missing = new Set<string>();
 /** The extras' reads that are POSTs, since a real one dials or carries a question. Named one by one: any other is refused. */
-const ASKING = /^\/x\/[^/]+\/(redis\/instances\/[^/]+\/[^/]+\/\d+(\/(probe|key))?|cnpg\/clusters\/[^/]+\/[^/]+\/(lag|stats|tables(\/[^/]+\/[^/]+)?))\/?$/;
+const ASKING = /^\/x\/[^/]+\/(redis\/instances\/[^/]+\/[^/]+\/\d+(\/(probe|key))?|cnpg\/clusters\/[^/]+\/[^/]+\/(lag|stats|tables(\/[^/]+\/[^/]+)?)|kafka\/clusters\/[^/]+\/[^/]+\/(brokers|topic|messages|groups|group|acls))\/?$/;
 
 export function installDemo(answer: Answer, logs: Logs): void {
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {

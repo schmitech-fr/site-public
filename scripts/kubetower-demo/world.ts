@@ -7,6 +7,8 @@
 //   payments/ledger-db-3   a Postgres replica far behind its primary
 //   shop/sessions          a Redis close to its memory limit, restarted by it earlier today
 
+import { brokersOf, KAFKA, usersOf } from './kafka';
+
 export const CLUSTER = 'prod-eu-west';
 export const VERSION = 'v1.31.4';
 export const NOW = Date.now();
@@ -101,14 +103,16 @@ const WORKERS = NODES.filter((node) => !node.control);
 
 /* ---- workloads ---------------------------------------------------------------- */
 
-type WorkloadKind = 'Deployment' | 'StatefulSet' | 'DaemonSet' | 'Cluster' | 'Static';
+type WorkloadKind = 'Deployment' | 'StatefulSet' | 'DaemonSet' | 'Cluster' | 'StrimziPodSet' | 'Static';
 export interface Workload {
   ns: string; name: string; kind: WorkloadKind; replicas: number; image: string; version: string;
   /** Requested per pod: millicores and MiB; then how much of each is used, in percent. */
   cpu: number; mem: number; busy: number; full: number;
   days: number; port?: number; portName?: string; side?: string[]; disk?: number;
   config?: Record<string, string>; secret?: string[]; hpa?: [number, number]; release?: string; host?: boolean; app?: string;
-  rolled?: number; what?: 'http' | 'worker' | 'redis' | 'postgres' | 'infra';
+  rolled?: number; what?: 'http' | 'worker' | 'redis' | 'postgres' | 'kafka' | 'infra';
+  /** The first container's name; ports beside the first; the volumes' use, in percent. */
+  main?: string; more?: Array<[string, number]>; used?: number;
 }
 export const WORKLOADS: Workload[] = [];
 const REGISTRY = 'registry.example.com';
@@ -251,7 +255,18 @@ const serviceIP = (): string => { serviceIndex++; return `192.0.2.${String(servi
 const memory = (mib: number): string => (mib % 1024 === 0 ? `${String(mib / 1024)}Gi` : `${String(mib)}Mi`);
 const cores = (milli: number): string => (milli % 1000 === 0 ? String(milli / 1000) : `${String(milli)}m`);
 
+const STRIMZI = '0.48.0';
+platform('kafka', 'strimzi-cluster-operator', 'Deployment', 1, 'quay.io/strimzi/operator', STRIMZI, 200, 384, 11, 63, { release: 'strimzi' });
+for (const one of KAFKA) {
+  platform(one.ns, `${one.name}-main`, 'StrimziPodSet', 3, 'quay.io/strimzi/kafka', `${STRIMZI}-kafka-4.1.0`, one.cpu, one.mem, one.busy, one.full, { what: 'kafka', main: 'kafka', port: 9092, portName: 'plain', more: [['tls', 9093]], disk: one.disk, used: one.used, days: one.days });
+  platform(one.ns, `${one.name}-entity-operator`, 'Deployment', 1, 'quay.io/strimzi/operator', STRIMZI, 50, 384, 7, 58, { main: 'topic-operator', side: ['user-operator'], days: one.days });
+}
+for (const w of WORKLOADS) { const brokers = w.app === undefined ? undefined : brokersOf(w.name); if (brokers !== undefined) w.config = { ...w.config, KAFKA_BROKERS: brokers }; }
+
+/** The Kafka cluster a node pool's workload belongs to. */
+const kafkaOf = (w: Workload): string => w.name.replace(/-main$/, '');
 export const labelsOf = (w: Workload): Record<string, string> => w.kind === 'Cluster' ? { 'cnpg.io/cluster': w.name }
+  : w.kind === 'StrimziPodSet' ? { 'strimzi.io/cluster': kafkaOf(w), 'strimzi.io/kind': 'Kafka', 'strimzi.io/pool-name': 'main' }
   : w.kind === 'Static' ? { component: w.name, tier: 'control-plane' }
     : { 'app.kubernetes.io/name': w.name, 'app.kubernetes.io/part-of': w.release ?? w.ns };
 const selectorText = (labels: Record<string, string>): string => Object.entries(labels).map(([k, v]) => `${k}=${v}`).join(',');
@@ -259,6 +274,7 @@ const imageOf = (w: Workload, version = w.version): string => `${w.image}:${vers
 
 function probesOf(w: Workload): any[] {
   if (w.port === undefined || w.what === 'infra') return [];
+  if (w.what === 'kafka') return ['readiness', 'liveness'].map((kind) => ({ kind, state: 'declared', handler: 'exec', target: `/opt/kafka/kafka_${kind}.sh`, initialDelaySeconds: 15, periodSeconds: 10, timeoutSeconds: 5, failureThreshold: 3 }));
   const probe = w.what === 'http' || w.what === 'worker' ? { handler: 'httpGet', target: `/healthz on ${w.portName ?? ''}` } : { handler: 'exec', target: w.what === 'redis' ? 'redis-cli ping' : '/controller/manager instance status' };
   return ['readiness', 'liveness'].map((kind) => ({ kind, state: 'declared', ...probe, periodSeconds: 10, timeoutSeconds: 1, failureThreshold: 3 }));
 }
@@ -267,16 +283,16 @@ function containerSpecs(w: Workload, version = w.version): any[] {
     ...(w.secret ?? []).map((key) => ({ name: key, valueFrom: { secretKeyRef: { name: `${w.name}-env`, key } } })),
   ];
   const main = {
-    name: w.what === 'http' || w.what === 'worker' ? w.name.split('-').slice(-1)[0] : w.what === 'postgres' ? 'postgres' : w.what === 'redis' ? 'redis' : w.name,
+    name: w.main !== undefined ? w.main : w.what === 'http' || w.what === 'worker' ? w.name.split('-').slice(-1)[0] : w.what === 'postgres' ? 'postgres' : w.what === 'redis' ? 'redis' : w.name,
     image: imageOf(w, version), imagePullPolicy: 'IfNotPresent',
     ...(w.what === 'redis' ? { args: ['redis-server', '--maxmemory', `${String(Math.round(w.mem * 0.95))}mb`, '--maxmemory-policy', 'noeviction'] } : {}),
-    ...(w.port === undefined ? {} : { ports: [{ name: w.portName, containerPort: w.port, protocol: w.portName === 'dns' ? 'UDP' : 'TCP' }] }),
+    ...(w.port === undefined ? {} : { ports: [{ name: w.portName, containerPort: w.port, protocol: w.portName === 'dns' ? 'UDP' : 'TCP' }, ...(w.more ?? []).map(([name, containerPort]) => ({ name, containerPort, protocol: 'TCP' }))] }),
     ...(w.config === undefined ? {} : { envFrom: [{ configMapRef: { name: `${w.name}-config` } }] }),
     ...(env.length === 0 ? {} : { env }),
     resources: { requests: { cpu: cores(w.cpu), memory: memory(w.mem) }, limits: { memory: memory(w.mem) } },
-    ...(w.disk === undefined ? {} : { volumeMounts: [{ name: 'data', mountPath: w.what === 'postgres' ? '/var/lib/postgresql/data' : '/data' }] }),
+    ...(w.disk === undefined ? {} : { volumeMounts: [{ name: 'data', mountPath: w.what === 'postgres' ? '/var/lib/postgresql/data' : w.what === 'kafka' ? '/var/lib/kafka/data' : '/data' }] }),
   };
-  return [main, ...(w.side ?? []).map((name) => ({ name, image: `registry.example.com/platform/${name}:1.4.0`, imagePullPolicy: 'IfNotPresent', resources: { requests: { cpu: '10m', memory: '32Mi' }, limits: { memory: '32Mi' } } }))];
+  return [main, ...(w.side ?? []).map((name) => ({ name, image: w.main === 'topic-operator' ? imageOf(w, version) : `registry.example.com/platform/${name}:1.4.0`, imagePullPolicy: 'IfNotPresent', resources: { requests: { cpu: '10m', memory: '32Mi' }, limits: { memory: '32Mi' } } }))];
 }
 /** A container as its card draws it. */
 function card(w: Workload, spec: any, status?: any): any {
@@ -289,7 +305,7 @@ function card(w: Workload, spec: any, status?: any): any {
     probes: spec.name === containerSpecs(w)[0].name ? probesOf(w) : [], ...(status === undefined ? {} : { status }),
   };
 }
-const portsOf = (w: Workload): any[] => w.port === undefined ? [] : [{ name: w.portName, port: w.port, protocol: w.portName === 'dns' ? 'UDP' : 'TCP', container: containerSpecs(w)[0].name, forwardable: false }];
+const portsOf = (w: Workload): any[] => w.port === undefined ? [] : [{ name: w.portName, port: w.port, protocol: w.portName === 'dns' ? 'UDP' : 'TCP', container: containerSpecs(w)[0].name, forwardable: false }, ...(w.more ?? []).map(([name, port]) => ({ name, port, protocol: 'TCP', container: containerSpecs(w)[0].name, forwardable: false }))];
 
 /** What a workload's pods lean on, as relations. */
 function leaning(w: Workload): Relation[] {
@@ -347,7 +363,7 @@ function pod(w: Workload, where: Where): Obj {
       fact('Node', node), fact('Pod IP', ip, { copy: ip }), fact('QoS class', qos), ...(where.owner === undefined ? [] : [fact('Controlled by', `${where.owner.title}/${where.owner.name}`)]),
     ],
     relations: [
-      ...(where.owner === undefined ? [] : [{ ...link('Controlled by', where.owner.kind, w.ns, where.owner.name, { label: `${where.owner.title}/${where.owner.name}` }), linkable: where.owner.title !== 'Cluster' }]),
+      ...(where.owner === undefined ? [] : [{ ...link('Controlled by', where.owner.kind, w.ns, where.owner.name, { label: `${where.owner.title}/${where.owner.name}` }), linkable: PLURAL[where.owner.title as WorkloadKind] !== undefined || where.owner.title === 'ReplicaSet' }]),
       link('Node', 'nodes', undefined, node), link('Service account', 'serviceaccounts', w.ns, w.kind === 'Static' ? 'default' : w.name), ...leaning(w),
       ...(claim === undefined ? [] : [link('Volume claim', 'persistentvolumeclaims', w.ns, claim, { detail: 'volume data', mounts: [specs[0].volumeMounts[0].mountPath] })]),
     ],
@@ -415,16 +431,16 @@ for (const w of WORKLOADS) {
   } else {
     for (let n = 0; n < w.replicas; n++) {
       const plural = PLURAL[w.kind];
-      const name = w.kind === 'Cluster' ? `${w.name}-${String(n + 1)}` : w.kind === 'StatefulSet' ? `${w.name}-${String(n)}` : `${w.name}-${letters(`${w.ns}${w.name}${String(n)}`, 5)}`;
+      const name = w.kind === 'Cluster' ? `${w.name}-${String(n + 1)}` : w.kind === 'StatefulSet' || w.kind === 'StrimziPodSet' ? `${w.name}-${String(n)}` : `${w.name}-${letters(`${w.ns}${w.name}${String(n)}`, 5)}`;
       const started = Math.min(min, between(`${name}s`, 4, 60) * DAY);
-      pods.push(pod(w, { name, at: n, min: started, owner: { kind: plural ?? 'clusters.postgresql.cnpg.io', title: w.kind, name: w.name }, ...(w.kind === 'DaemonSet' ? { node: (NODES[n] as NodeSpec).name } : {}) }));
+      pods.push(pod(w, { name, at: n, min: started, owner: { kind: plural ?? (w.kind === 'StrimziPodSet' ? 'strimzipodsets.core.strimzi.io' : 'clusters.postgresql.cnpg.io'), title: w.kind, name: w.name }, ...(w.kind === 'DaemonSet' ? { node: (NODES[n] as NodeSpec).name } : {}) }));
     }
   }
 
   if (w.disk !== undefined) for (const one of pods) {
     const claim = w.kind === 'Cluster' ? one.name : `data-${one.name}`;
     const volume = `pvc-${hex(claim + w.ns, 8)}-${hex(claim, 4)}-4${hex(`${claim}b`, 3)}-a${hex(`${claim}c`, 3)}-${hex(`${claim}d`, 12)}`;
-    const used = one.name === 'ledger-db-3' ? 78 : between(`${w.name}disk`, 22, 66) + between(claim, 0, 3);
+    const used = w.used !== undefined ? w.used : one.name === 'ledger-db-3' ? 78 : between(`${w.name}disk`, 22, 66) + between(claim, 0, 3);
     const klass = w.disk >= 100 ? 'fast-ssd' : 'standard';
     add({ kind: 'persistentvolumeclaims', ns: w.ns, name: claim, min, labels,
       cells: [claim, w.ns, { text: 'Bound', tone: 'ok' }, { text: `${String(w.disk)}Gi`, sort: w.disk }, percent(used), 'ReadWriteOnce', volume, klass, old(min)],
@@ -480,16 +496,18 @@ for (const w of WORKLOADS) {
     const public_ = w.name === 'ingress-nginx-controller';
     const names: Array<[string, Record<string, string>, Obj[]]> = w.kind === 'Cluster'
       ? [[`${w.name}-rw`, { ...labels, 'cnpg.io/instanceRole': 'primary' }, pods.slice(0, 1)], [`${w.name}-ro`, { ...labels, 'cnpg.io/instanceRole': 'replica' }, pods.slice(1)], [`${w.name}-r`, labels, pods]]
+      : w.kind === 'StrimziPodSet' ? ['bootstrap', 'brokers'].map((one) => [`${kafkaOf(w)}-kafka-${one}`, labels, pods])
       : [[w.name === 'coredns' ? 'kube-dns' : w.name, labels, pods]];
     for (const [name, selects, behind] of names) {
-      const ip = serviceIP();
+      const ip = name.endsWith('-kafka-brokers') ? 'None' : serviceIP();
+      const served = [[w.portName ?? '', w.port], ...(w.more ?? [])] as Array<[string, number]>;
       const type = public_ ? 'LoadBalancer' : 'ClusterIP';
       add({ ...shared, kind: 'services', ns: w.ns, name, min,
-        cells: [name, w.ns, type, { text: ip, copy: ip }, public_ ? { text: '203.0.113.200', copy: '203.0.113.200' } : '', `${w.portName ?? ''} ${String(w.port)}/TCP`, old(min)],
-        facts: [fact('Type', type), fact('Cluster IP', ip, { copy: ip }), ...(public_ ? [fact('External', '203.0.113.200')] : []), fact('Endpoints', `${String(behind.filter((one) => one.pod?.ready).length)} ready of ${String(behind.length)}`)],
+        cells: [name, w.ns, type, ip === 'None' ? ip : { text: ip, copy: ip }, public_ ? { text: '203.0.113.200', copy: '203.0.113.200' } : '', served.map(([one, port]) => `${one} ${String(port)}/TCP`).join(', '), old(min)],
+        facts: [fact('Type', type), fact('Cluster IP', ip, ip === 'None' ? {} : { copy: ip }), ...(public_ ? [fact('External', '203.0.113.200')] : []), fact('Endpoints', `${String(behind.filter((one) => one.pod?.ready).length)} ready of ${String(behind.length)}`)],
         relations: [{ role: 'Selects', kind: 'pods', namespace: w.ns, label: selectorText(selects), selector: selectorText(selects), detail: `${String(behind.length)} pods`, linkable: false }, ...behind.slice(0, 12).map((one) => link('Pod', 'pods', w.ns, one.name, { detail: one.pod?.ready ? 'ready' : 'not ready' }))],
-        ports: [{ name: w.portName, port: w.port, targetPort: w.portName, protocol: 'TCP', forwardable: false }],
-        body: { spec: { type, clusterIP: ip, selector: selects, ports: [{ name: w.portName, port: w.port, targetPort: w.portName, protocol: 'TCP' }] } } });
+        ports: served.map(([one, port]) => ({ name: one, port, targetPort: one, protocol: 'TCP', forwardable: false })),
+        body: { spec: { type, clusterIP: ip, selector: selects, ports: served.map(([one, port]) => ({ name: one, port, targetPort: one, protocol: 'TCP' })) } } });
     }
   }
   if (w.kind === 'Cluster') secret(w.ns, `${w.name}-app`, 'kubernetes.io/basic-auth', ['dbname', 'host', 'password', 'port', 'uri', 'username'], min, { labels });
@@ -498,6 +516,12 @@ for (const w of WORKLOADS) {
 function secret(ns: string, name: string, type: string, keys: string[], min: number, extra: Partial<Obj> = {}): Obj {
   return add({ ...extra, kind: 'secrets', ns, name, min, cells: [name, ns, type, num(keys.length), keys.join(', '), old(min)], facts: [fact('Type', type), fact('Keys', String(keys.length))],
     data: Object.fromEntries(keys.map((key) => [key, ''])), body: { type, data: Object.fromEntries(keys.map((key) => [key, '••••••••'])) } });
+}
+// The certificates of each Kafka cluster, and of the services that use it.
+for (const one of KAFKA) {
+  const labels = { 'strimzi.io/cluster': one.name };
+  secret(one.ns, `${one.name}-cluster-ca-cert`, 'Opaque', ['ca.crt', 'ca.p12', 'ca.password'], one.days * DAY, { labels });
+  for (const user of usersOf(one.name)) secret(one.ns, user, 'Opaque', ['ca.crt', 'user.crt', 'user.key', 'user.p12', 'user.password'], between(`${user}kafka`, 20, one.days) * DAY, { labels: { ...labels, 'strimzi.io/kind': 'KafkaUser' } });
 }
 export const podsOf = (ns: string, workload: string): Obj[] => all('pods').filter((one) => one.ns === ns && one.pod?.workload === workload);
 
@@ -632,6 +656,7 @@ const RELEASES_RAW: Array<[string, string, string, string, string, number, Recor
   ['metrics-server', 'kube-system', 'metrics-server', '3.12.2', '0.7.2', 3, { replicas: 2 }],
   ['opensearch', 'search', 'opensearch', '2.27.1', '2.17.1', 7, { replicas: 5, persistence: { size: '300Gi' } }],
   ['otel-collector', 'observability', 'opentelemetry-collector', '0.110.3', '0.112.0', 6, { mode: 'deployment', replicaCount: 3 }],
+  ['strimzi', 'kafka', 'strimzi-kafka-operator', STRIMZI, STRIMZI, 4, { watchAnyNamespace: true, replicas: 1 }],
   ['tempo', 'observability', 'tempo', '1.14.0', '2.6.1', 2, { persistence: { enabled: true, size: '50Gi' } }],
 ];
 export const RELEASES: Release[] = RELEASES_RAW.map(([name, ns, chart, chartVersion, appVersion, revision, values]) => ({ name, ns, chart, chartVersion, appVersion, revision, values, min: between(`${name}up`, 3, 55) * DAY }));
