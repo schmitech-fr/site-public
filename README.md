@@ -33,6 +33,6 @@ Console réelle (tag de release) servie comme dans un cluster, en lecture seule.
 `build.sh` lance `world.test.ts` (cohérence des pages entre elles) avant de construire. Sur la démo servie : `walk.mjs` (toutes les pages, échoue sur une lecture sans réponse) et `act.mjs` (gestes d'un visiteur).
 
 ```sh
-scripts/kubetower-demo/build.sh <clone-kubetower> 0.9.2 /tmp/kt-static
+scripts/kubetower-demo/build.sh <clone-kubetower> 0.10.0 /tmp/kt-static
 rm -rf public/kubetower && cp -r /tmp/kt-static public/kubetower
 ```
