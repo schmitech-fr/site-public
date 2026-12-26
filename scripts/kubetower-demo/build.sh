@@ -8,7 +8,7 @@ REPO=$1 TAG=$2 OUT=$(readlink -f "$3")
 WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
 git -C "$REPO" archive "$TAG" web CHANGELOG.md LICENSE internal/web/static/pwa/icon.svg | tar -x -C "$WORK"
 mkdir -p "$WORK/web/demo"
-cp "$HERE"/{index.html,main.tsx,shim.ts,answers.ts,world.ts,console.ts,extra-answers.ts,extras.ts,world.test.ts,demo.css,vite.demo.config.ts,vitest.demo.config.ts} "$WORK/web/demo/"
+cp "$HERE"/{index.html,main.tsx,shim.ts,answers.ts,world.ts,console.ts,extra-answers.ts,kafka.ts,kafka-answers.ts,extras.ts,world.test.ts,demo.css,vite.demo.config.ts,vitest.demo.config.ts} "$WORK/web/demo/"
 printf 'declare const __KT_SOURCE__: string;\ndeclare const __KT_CONSOLE__: string;\n' > "$WORK/web/demo/env.d.ts"
 cd "$WORK/web"
 # The fixtures are invented, but some look like a real network: documentation addresses

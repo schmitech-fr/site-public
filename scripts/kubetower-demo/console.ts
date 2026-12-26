@@ -263,6 +263,7 @@ const PATHS: Record<string, string[]> = {
   'auth-api': ['/oauth/token', '/v1/sessions', '/v1/userinfo'], 'search-api': ['/v1/search', '/v1/suggest'],
 };
 const INFRA = ['reconciled in {ms}ms', 'cache synced, {n} objects', 'request completed in {ms}ms', 'compaction finished in {ms}ms', 'flushed {n} entries', 'health check ok'];
+const KAFKA_SAYS = ['[RaftManager id={id}] Node {id} replicated up to offset {n}', '[SnapshotGenerator id={id}] Creating new KRaft snapshot file snapshot 000000000{n}-0000000004', '[LocalLog partition=__consumer_offsets-{ms}, dir=/var/lib/kafka/data/kafka-log{id}] Rolled new log segment at offset {n} in {ms} ms.', '[GroupCoordinator id={id}] Finished loading of metadata from __consumer_offsets-{ms} in {ms}ms', '[UnifiedLog partition=__consumer_offsets-{ms}, dir=/var/lib/kafka/data/kafka-log{id}] Deleting segments due to log compaction'];
 /** What a Redis says around each save, and how full it is. */
 const SAVING = ['* {n} changes in 60 seconds. Saving...', '* Background saving started by pid {pid}', '# used_memory {used}M is close to maxmemory 973.00M', '* DB saved on disk', '* Fork CoW for RDB: current {cow} MB, peak {cow} MB, average {cow} MB', '* Background saving terminated with success'];
 /** The line of a container `ago` seconds ago; the same line whoever asks. */
@@ -282,6 +283,7 @@ function said(obj: Obj, container: string, ago: number): string {
     if (obj.name === 'ledger-db-3') return json(ago % 3 < 1 ? 'warning' : 'info', ago % 3 < 1 ? 'replication lag above the readiness limit' : 'restored WAL file from archive', { logger: 'wal-receiver', instance: obj.name, lag_seconds: Math.round(1284 - ago / 5) });
     return json('info', chance(seed) > 0.5 ? 'checkpoint complete' : 'automatic vacuum of table "app.public.orders"', { logger: 'postgres', instance: obj.name, duration_ms: ms * 9 });
   }
+  if (obj.pod?.image.includes('/strimzi/kafka:')) return `${stamp.replace('T', ' ').replace('Z', '')} INFO ${(KAFKA_SAYS[between(seed, 0, KAFKA_SAYS.length - 1)] as string).replaceAll('{n}', String(ms * 21_013)).replaceAll('{ms}', String(ms % 50)).replaceAll('{id}', obj.name.slice(-1))}`;
   if (obj.pod?.image.includes('/redis:')) return `1:M ${stamp} * ${chance(seed) > 0.5 ? 'Background saving terminated with success' : `${String(between(seed, 100, 900))} changes in 300 seconds. Saving...`}`;
   if (workload === 'orders-export' || obj.owner?.kind === 'jobs') return json('info', `processed batch ${String(between(seed, 1, 400))}`, { duration_ms: ms });
   const paths = PATHS[workload];
@@ -294,7 +296,7 @@ function said(obj: Obj, container: string, ago: number): string {
 }
 function crash(obj: Obj, at: number): Array<{ at: string; text: string }> {
   const lines = [
-    { level: 'info', msg: 'starting checkout-api', version: obj.pod?.version }, { level: 'info', msg: 'configuration read', source: 'checkout-api-config', keys: 5 },
+    { level: 'info', msg: 'starting checkout-api', version: obj.pod?.version }, { level: 'info', msg: 'configuration read', source: 'checkout-api-config', keys: 6 },
     { level: 'error', msg: CRASH_LINE, since: '2.42.0' }, { level: 'fatal', msg: 'configuration is not valid, exiting', code: 1 },
   ];
   return lines.map((one, i) => { const when = new Date(NOW - at * 60_000 + i * 140).toISOString(); return { at: when, text: JSON.stringify({ time: when, ...one }) }; });

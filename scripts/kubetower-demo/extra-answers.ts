@@ -1,11 +1,12 @@
-// What the three extras read, from the same world: Argo CD's applications, the CloudNativePG
-// clusters and the Redis servers.
+// What the extras read, from the same world: Argo CD's applications, the CloudNativePG clusters
+// and the Redis servers. Kafka's answers are in kafka-answers.ts.
 import type { Application } from '../app/extras/argocd/data';
 import type { ApplicationDetail, Resource } from '../app/extras/argocd/application';
 import type { Tracked } from '../app/extras/argocd/tracked';
 import type { View as Report } from '../app/extras/argocd/report';
 import type { Detail, Lag, Overview as PostgresOverview, Rows, Stats, Summary, Tables } from '../app/extras/cnpg/data';
 import type { Deployment as RedisDeployment, Door, InstanceAnswer, Inventory, KeyDetail, KeyRow, Server } from '../app/extras/redis/data';
+import { kafka } from './kafka-answers';
 import { all, between, chance, CLUSTER, falls, get, hex, iso, LAG, NOW, podsOf, POSTGRES, REDIS, titles, versionsOf, WORKLOADS, type Obj, type Workload } from './world';
 
 const DAY = 1440;
@@ -296,5 +297,5 @@ export function extraAnswer(path: string, params: URLSearchParams, body: unknown
   const [, , cluster, key, ...rest] = path.split('/');
   if (cluster !== CLUSTER) return undefined;
   const parts = rest.filter((one) => one !== '');
-  return key === 'argocd' ? argocd(parts, params) : key === 'cnpg' ? cnpg(parts, body) : key === 'redis' ? redis(parts, params) : undefined;
+  return key === 'argocd' ? argocd(parts, params) : key === 'cnpg' ? cnpg(parts, body) : key === 'kafka' ? kafka(parts, body) : key === 'redis' ? redis(parts, params) : undefined;
 }
