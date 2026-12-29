@@ -4,7 +4,7 @@ import Gallery from "./Gallery.astro";
 import Intro from "./Intro.astro";
 import Info from "./Info.astro";
 import Modal from "./Modal.astro";
-import { ui, kubetower, android, tools, GITHUB, SUPPORT_URL, type Lang } from '../data/site';
+import { ui, kubetower, android, game, tools, GITHUB, SUPPORT_URL, type Lang } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -52,6 +52,15 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
     ))}
   </div>
 
+  <h2>{ui.game[lang]}</h2>
+  <article class="card feature">
+    <Gallery id={game.id} alt={alt(game.name)} kind="wide" />
+    <div class="body">
+      <h3>{game.name}</h3>
+      <Info p={game} lang={lang} />
+    </div>
+  </article>
+
   <h2>{ui.tools[lang]}</h2>
   <div class="grid two">
     {tools.map((t) => (
@@ -68,6 +77,7 @@ const description = lang === 'fr' ? 'Schmitech : KubeTower, applis Android et ou
 
   <Modal p={kubetower} lang={lang} kind="wide" />
   {android.map((a) => <Modal p={a} lang={lang} kind="phone" />)}
+  <Modal p={game} lang={lang} kind="wide" />
   {tools.map((t) => <Modal p={t} lang={lang} kind="wide" />)}
 
   <footer>
