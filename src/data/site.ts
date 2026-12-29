@@ -11,6 +11,7 @@ export const ui = {
   role: { fr: 'Développement et infrastructure', en: 'Software and infrastructure' },
   product: { fr: 'Produit', en: 'Product' },
   android: { fr: 'Android', en: 'Android' },
+  game: { fr: 'Jeu', en: 'Game' },
   tools: { fr: 'Outils', en: 'Tools' },
   alpha: { fr: 'Accès alpha', en: 'Alpha access' },
   alphaTitle: { fr: "Demander l'accès à l'alpha", en: 'Request alpha access' },
@@ -64,6 +65,15 @@ export const android: Project[] = [
     desc: { fr: 'Votre budget par enveloppes : dépenses, opérations programmées et rappels, reste à vivre, des réserves pour chaque projet, un objectif d’épargne et le bilan de l’année. Aucun compte à créer, aucune pub.', en: 'Envelope budgeting: spending, scheduled payments and reminders, what’s left to live on, reserves for each plan, a savings goal and the year in review. No account to create, no ads.' },
     tags: { fr: ['enveloppes', 'réserves', 'rappels'], en: ['envelopes', 'reserves', 'reminders'] } },
 ];
+
+// pkg (alpha and Google Play links) comes with the first alpha release.
+export const game: Project = {
+  id: 'rempart',
+  name: 'Dernier Rempart',
+  meta: { fr: 'Godot · Android · bientôt', en: 'Godot · Android · soon' },
+  desc: { fr: 'Une défense de tours en 3D : douze cartes de campagne, dix tours, trois héros et un village à bâtir, dont vous dessinez vous-même le chemin. Hors ligne, sans pub ni achat.', en: 'A 3D tower defence game: twelve campaign maps, ten towers, three heroes and a village to build, whose path you draw yourself. Offline, no ads, no purchases. In French.' },
+  tags: { fr: ['défense de tours', 'village', 'hors ligne'], en: ['tower defence', 'village', 'offline'] },
+};
 
 export const tools: Project[] = [
   { id: 'krow', name: 'krow',
