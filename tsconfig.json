@@ -6,7 +6,6 @@
   ],
   "exclude": [
     "dist",
-    "public",
-    "scripts/kubetower-demo"
+    "public"
   ]
 }
