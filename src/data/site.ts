@@ -41,7 +41,7 @@ export const kubetower: Project = {
   desc: { fr: 'Une console Kubernetes complète, sur le poste ou dans le cluster : vue d’ensemble, ressources, logs et shell, connexion SSO pour toute l’équipe. Les extras ajoutent le suivi des CronJobs et l’ajustement des requests et limits.', en: 'A full Kubernetes console, on the desktop or in the cluster: overview, resources, logs and shell, SSO sign-in for the whole team. Extras add CronJob monitoring and requests and limits right-sizing.' },
     tags: { fr: ['Kubernetes', 'multi-cluster', 'SSO', 'open source'], en: ['Kubernetes', 'multi-cluster', 'SSO', 'open source'] },
   links: [
-    { label: { fr: 'Démo', en: 'Demo' }, href: '/kubetower/' },
+    { label: { fr: 'Démo', en: 'Demo' }, href: 'https://thonicdev.github.io/kubetower-site/demo/' },
     { label: { fr: 'Site', en: 'Website' }, href: 'https://thonicdev.github.io/kubetower-site/' },
   ],
   repo: 'thonicdev/kubetower',
